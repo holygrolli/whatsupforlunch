@@ -1,0 +1,52 @@
+{
+  "2026-11-30": [
+    {
+      "desc": "Schweineschnitzel „Wiener Art“ mit Kartoffel-Gurken-Salat",
+      "price": 8.5
+    },
+    {
+      "desc": "Allgäuer Käsespätzle mit Röstzwiebeln",
+      "price": 8.5
+    }
+  ],
+  "2026-12-01": [
+    {
+      "desc": "Hackfleischklopse in Jägersauce mit Kartoffelpüree",
+      "price": 8.5
+    },
+    {
+      "desc": "Vegetarisches Bauernfrühstück mit Fassgurke",
+      "price": 8.5
+    }
+  ],
+  "2026-12-02": [
+    {
+      "desc": "Hühnerfrikassee mit Butterreis",
+      "price": 8.5
+    },
+    {
+      "desc": "Penne Rigate in mediterraner Gemüsesauce",
+      "price": 8.5
+    }
+  ],
+  "2026-12-03": [
+    {
+      "desc": "Gezupftes Haxenfleisch in Meerrettichsauce mit Kartoffeln",
+      "price": 8.5
+    },
+    {
+      "desc": "Kartoffel-Spinat-Aulauf mit Käse",
+      "price": 8.5
+    }
+  ],
+  "2026-12-04": [
+    {
+      "desc": "Backfisch mit Kartoffel-Gurken-Salat und Remoulade",
+      "price": 8.5
+    },
+    {
+      "desc": "Spätzle-Gemüsepfanne mit Pilzen",
+      "price": 8.5
+    }
+  ]
+}
