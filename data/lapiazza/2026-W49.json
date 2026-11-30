@@ -1,0 +1,52 @@
+{
+  "2026-W49": [
+    {
+      "desc": "Zuppa di funghi (2,6,12,16) aromatische Pilzsuppe",
+      "price": 7.5
+    },
+    {
+      "desc": "Penne mit Zucchini und Pancetta (3,7,12,16) mit italienischem Speck in cremiger Sahnesauce",
+      "price": 7.5
+    },
+    {
+      "desc": "Maccheroni alla Norma mit Auberginen, fruchtiger Tomatensauce und Pecorino (3,12,16)",
+      "price": 7.5
+    },
+    {
+      "desc": "Pizza Broccoli mit Tomatensauce, Mozzarella und Brokkoli (3,12,16)",
+      "price": 7.5
+    },
+    {
+      "desc": "Spaghetti all'amatriciana di mare (3,12,16,21) mit Doradenfilet und Speck in fruchtiger Tomatensauce",
+      "price": 8.0
+    },
+    {
+      "desc": "Gnocchi al burro e salvia in duftender Salbeibutter (2,12,16)",
+      "price": 8.0
+    },
+    {
+      "desc": "Weiße Döner-Pizza mit Rindfleisch vom Dönerspieß, Eisbergsalat und cremiger Cocktailsauce (2,3,12,16)",
+      "price": 8.0
+    },
+    {
+      "desc": "Gegrilltes Hähnchenbrustfilet (2,6,16) auf cremigem Parmesanrisotto",
+      "price": 8.0
+    },
+    {
+      "desc": "Cotoletta di tacchino (3,12,14,16) paniertes Putenschnitzel mit Rosmarinkartoffeln",
+      "price": 12.5
+    },
+    {
+      "desc": "Pizza con Salmone affumicato (3,12,16,21) weiße Pizza mit Mozzarella, Spinat und Räucherlachs",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Lachsfilet (3,12,16,21) mit rosa Pfeffersauce und unserer Tagesbeilage",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Rumpsteak (2,6,8,12) mit Penne all' Arrabbiata",
+      "price": 12.5
+    }
+  ]
+}
