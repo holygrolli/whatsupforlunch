@@ -1,0 +1,66 @@
+{
+  "2026-11-30": [
+    {
+      "desc": "Schweinesteak mit Letschogemüse und Kroketten",
+      "price": 6.99
+    },
+    {
+      "desc": "Kürbisfrikadelle mit Spinatsoße und gebutterten Kartoffeln",
+      "price": 6.99
+    }
+  ],
+  "2026-12-01": [
+    {
+      "desc": "Toskanische Hackbällchen in einer würzigen Tomatensoße dazu Pasta",
+      "price": 6.99
+    },
+    {
+      "desc": "Sauerkrautkartoffelstampf im Blätterteig gebacken dazu Zwiebelsoße und Granatapfelkerne",
+      "price": 6.99
+    }
+  ],
+  "2026-12-02": [
+    {
+      "desc": "Schweineschnitzel, Rahmchampion und Petersilienkartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Veggie-Schnitzel vom Sellerie dazu Kräutersoße und Bratkartoffeln",
+      "price": 6.99
+    }
+  ],
+  "2026-12-03": [
+    {
+      "desc": "Spaghetti Bolognese mit Käse",
+      "price": 6.99
+    },
+    {
+      "desc": "gebratenes Seelachsfilet, Kartoffelstampf und Gurkensalat",
+      "price": 6.99
+    }
+  ],
+  "2026-12-04": [
+    {
+      "desc": "Putenrollbraten, Rotkohl, Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Grießbrei, Pflaumenragout, Zimtzucker",
+      "price": 6.99
+    }
+  ],
+  "2026-W49": [
+    {
+      "desc": "Farfalle mit Championrahmsoße",
+      "price": 5.5
+    },
+    {
+      "desc": "Spaghetti mit Shrimps-Zitronensoße",
+      "price": 5.5
+    },
+    {
+      "desc": "Pasta mit Putengeschnetzeltem",
+      "price": 5.5
+    }
+  ]
+}
