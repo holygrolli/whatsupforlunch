@@ -1,0 +1,60 @@
+{
+  "2026-11-30": [],
+  "2026-12-01": [
+    {
+      "desc": "Schweineschnitzel mit Rahmerbsen, Salzkartoffeln und brauner Soße",
+      "price": 10.5
+    },
+    {
+      "desc": "Gebackener Hirtenkäse auf verschiedenen Blattsalaten mit gebratenem Kürbis, Birnen und Mandeln, dazu Orangendressing (veget.)",
+      "price": 9.2
+    }
+  ],
+  "2026-12-02": [
+    {
+      "desc": "Hühnerfrikassee mit Spargel, Erbsen und Champignons, dazu Basmatireis",
+      "price": 9.8
+    },
+    {
+      "desc": "Hausgemachte Spinat-Semmelknödel in leichter Käsesoße, dazu geröstete Mandeln und rote Kresse (veget.)",
+      "price": 9.2
+    }
+  ],
+  "2026-12-03": [
+    {
+      "desc": "Frikadelle mit Rahmwirsing, Salzkartoffeln und brauner Soße",
+      "price": 9.8
+    },
+    {
+      "desc": "Mediterrane Gemüsebolognese, u.a. mit Zucchini, Paprika und Aubergine, dazu Pasta, Sellerie-Chips (veget.) und Parmesan",
+      "price": 9.2
+    }
+  ],
+  "2026-12-04": [],
+  "2026-W49": [
+    {
+      "desc": "Pasta mit Spinat-Petersilien-Pesto, dazu Birnen, Walnüsse (veget.) und Parmesan",
+      "price": 10.9
+    },
+    {
+      "desc": "Spitzkohl-Karotten-Lasagne überbacken mit Mozzarella und Sesam (veget.)",
+      "price": 12.9
+    },
+    {
+      "desc": "Brokkoli-Kartoffel-Gratin mit gebratenen Hähnchenbruststreifen, überbacken mit Gouda und Mandeln",
+      "price": 12.9
+    },
+    {
+      "desc": "Tom Kha Gai - thailändische Suppe mit Hühnchen, Champignons, Kokosmilch, Galant und Zitronengras, dazu Baguette (klein)",
+      "price": 3.9
+    },
+    {
+      "desc": "Tom Kha Gai - thailändische Suppe mit Hühnchen, Champignons, Kokosmilch, Galant und Zitronengras, dazu Baguette (groß)",
+      "price": 6.9
+    },
+    {
+      "desc": "Feuriges Hähnchen in Paprikarahm, dazu Basmatireis und geröstete Mandeln (Extra ab 15 Uhr)",
+      "price": 12.9
+    }
+  ]
+}
