@@ -1,0 +1,52 @@
+{
+  "2026-12-07": [
+    {
+      "desc": "Schweineschnitzel „Wiener Art“ mit Kartoffel-Gurken-Salat",
+      "price": 8.5
+    },
+    {
+      "desc": "Allgäuer Käsespätzle mit Röstzwiebeln",
+      "price": 8.5
+    }
+  ],
+  "2026-12-08": [
+    {
+      "desc": "Königsberger Klopse in Kapernsauce mit Salzkartoffeln",
+      "price": 8.5
+    },
+    {
+      "desc": "Rahmspinat mit Rührei und Salzkartoffeln",
+      "price": 8.5
+    }
+  ],
+  "2026-12-09": [
+    {
+      "desc": "Speckknödel auf Schmorkraut mit Bratensauce",
+      "price": 8.5
+    },
+    {
+      "desc": "Gnocchi in Tomatensauce mit Basilikum",
+      "price": 8.5
+    }
+  ],
+  "2026-12-10": [
+    {
+      "desc": "Augustiner Bratwurst mit Sauerkraut und Kartoffelpüree",
+      "price": 8.5
+    },
+    {
+      "desc": "Kraut-Schupfnudelpfanne mit Röstzwiebeln",
+      "price": 8.5
+    }
+  ],
+  "2026-12-11": [
+    {
+      "desc": "Backfisch mit Kartoffel-Gurken-Salat und Remoulade",
+      "price": 8.5
+    },
+    {
+      "desc": "Gemüseschnitzel mit Kartoffel-Gurken-Salat",
+      "price": 8.5
+    }
+  ]
+}
