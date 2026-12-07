@@ -1,0 +1,52 @@
+{
+  "2026-W50": [
+    {
+      "desc": "Minestrone: italienische Gemüsesuppe",
+      "price": 7.5
+    },
+    {
+      "desc": "Penne panna e prosciutto: Penne mit Kochschinken in cremiger Sahnesauce",
+      "price": 7.5
+    },
+    {
+      "desc": "Maccheroni al tonno: mit Thunfisch und Zwiebeln in fruchtiger Tomatensauce",
+      "price": 7.5
+    },
+    {
+      "desc": "Pizza ai funghi: mit Tomatensauce, Mozzarella und Champignons",
+      "price": 7.5
+    },
+    {
+      "desc": "Spaghetti alla puttanesca: in würziger Tomatensauce mit Oliven, Kapern und Sardellen",
+      "price": 8.0
+    },
+    {
+      "desc": "Gnocchi con zucchine, zafferano e guanciale: Kartoffelgnocchi mit Zucchini und Speck in feiner Safransauce",
+      "price": 8.0
+    },
+    {
+      "desc": "Weiße Döner-Pizza Unser Tipp!: mit Rindfleisch vom Dönerspieß, Eisbergsalat und cremiger Cocktailsauce",
+      "price": 8.0
+    },
+    {
+      "desc": "Gegrilltes Hähnchenbrustfilet: mit Champignonsauce auf cremigem Parmesanrisotto",
+      "price": 8.0
+    },
+    {
+      "desc": "Involtini di tacchino al Marsala: Putenröllchen in Marsalasauce mit Beilage",
+      "price": 12.5
+    },
+    {
+      "desc": "Spaghetti aglio, olio e cozze: mit Knoblauch, Olivenöl und Miesmuscheln",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Doradenfilet: mit unserer Tagesbeilage",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Rumpsteak alla pizzaiola: mit würziger Tomatensauce und unserer Tagesbeilage",
+      "price": 12.5
+    }
+  ]
+}
