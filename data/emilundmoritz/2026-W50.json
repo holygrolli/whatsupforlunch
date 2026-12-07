@@ -1,0 +1,130 @@
+{
+  "2026-12-07": [
+    {
+      "desc": "Brauhausgulasch mit Semmelknödel und Sauerkraut",
+      "price": 6.99
+    },
+    {
+      "desc": "Champignons in Rahmsauce, Semmelknödel obenauf geröstete Walnüsse",
+      "price": 6.99
+    }
+  ],
+  "2026-12-08": [
+    {
+      "desc": "Putenleber auf Kartoffelstampf mit Apfel-Zwiebelgemüse,Bratensoße",
+      "price": 6.99
+    },
+    {
+      "desc": "Seelachs in Cornflakespanade, Reis, Zitronensauce",
+      "price": 6.99
+    }
+  ],
+  "2026-12-09": [
+    {
+      "desc": "Schweineschnitzel mit Kürbis-Zucchinigemüse und Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Kartoffel -Kürbis-Gratin mit Röstzwiebeln",
+      "price": 6.99
+    }
+  ],
+  "2026-12-10": [
+    {
+      "desc": "Hühnerfrikassee mit Kräuterreis",
+      "price": 6.99
+    },
+    {
+      "desc": "Reispfanne mit Grillgemüse und Feta",
+      "price": 6.99
+    }
+  ],
+  "2026-12-11": [
+    {
+      "desc": "hausgemachte Boulette, Möhren, Kartoffeln, Sauce",
+      "price": 6.99
+    },
+    {
+      "desc": "Quarkkeulchen mit Apfelmus und Kirschen",
+      "price": 6.99
+    }
+  ],
+  "2026-12-14": [
+    {
+      "desc": "Pasta mit Putengeschnetzeltem",
+      "price": 6.99
+    },
+    {
+      "desc": "Farfalle mit Thunfisch mit roten Zwiebeln,Oliven und Tomaten",
+      "price": 6.99
+    }
+  ],
+  "2026-12-15": [
+    {
+      "desc": "Gefüllte Paprika mit Hackfleisch, Kartoffeln,Tomatensoße",
+      "price": 6.99
+    },
+    {
+      "desc": "Milchreis mit Kirschragout und Zimtzucker",
+      "price": 6.99
+    }
+  ],
+  "2026-12-16": [
+    {
+      "desc": "Schweineschnitzel, Blumenkohl, Sauce Hollandaise und Salzkartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Blumenkohl-Kartoffel-Auflauf",
+      "price": 6.99
+    }
+  ],
+  "2026-12-17": [
+    {
+      "desc": "Thüringer Rostbrätl,Bratkartoffeln,Zwiebelgemüse",
+      "price": 6.99
+    },
+    {
+      "desc": "Backfisch,Kartoffelstampf, Dillsauce",
+      "price": 6.99
+    }
+  ],
+  "2026-12-18": [
+    {
+      "desc": "Schweinegeschnetzeltes \"Züricher Art\" an 2 Kartoffelrösti",
+      "price": 6.99
+    },
+    {
+      "desc": "3 Eierkuchen mit frischem Apfelkompott und Zimtzucker",
+      "price": 6.99
+    }
+  ],
+  "2026-W50": [
+    {
+      "desc": "Spaghetti mit Kürbisrahm,geriebenen Hirtenkäse & Rucola",
+      "price": 5.5
+    },
+    {
+      "desc": "Farfalle mit Avocado- Limettensoße",
+      "price": 5.5
+    },
+    {
+      "desc": "Spirelli Bolognese,Käse",
+      "price": 5.5
+    }
+  ],
+  "2026-W51": [
+    {
+      "desc": "Spirelli Bolognese,Käse",
+      "price": 5.5
+    },
+    {
+      "desc": "Spaghetti mit Kürbisrahm,geriebenen Hirtenkäse & Rucola",
+      "price": 5.5
+    },
+    {
+      "desc": "Spaghetti Cabonara",
+      "price": 5.5
+    }
+  ]
+}
