@@ -1,6 +1,12 @@
 name: downmerge
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+concurrency:
+  group: downmerge-main-to-develop
+  cancel-in-progress: false
 jobs:
   merge:
     runs-on: ubuntu-24.04
@@ -18,14 +24,22 @@ jobs:
           token: ${{ steps.generate-token.outputs.token }}
       - name: merge main to develop
         run: |
+          set -Eeuo pipefail
           if ! git config user.name > /dev/null; then
             git config user.name "holygrolli"
           fi
           if ! git config user.email > /dev/null; then
             git config user.email "holygrolli@users.noreply.github.com"
           fi
-          git remote update
-          git fetch
-          git checkout develop
-          git merge main
-          git push
+          git fetch origin main develop
+          git checkout -B develop origin/develop
+          if git merge-base --is-ancestor origin/main develop; then
+            echo "develop already contains main; nothing to merge."
+            exit 0
+          fi
+          if ! git merge --no-edit origin/main; then
+            git merge --abort
+            echo "::error::Automatic downmerge from main into develop hit a merge conflict."
+            exit 1
+          fi
+          git push origin develop

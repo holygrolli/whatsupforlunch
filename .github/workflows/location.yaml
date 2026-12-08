@@ -74,6 +74,8 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
       - name: validate location configuration
         shell: bash
         run: |
@@ -140,6 +142,8 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
       - name: download scrape artifact
         uses: actions/download-artifact@v4
         with:
@@ -202,6 +206,8 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
       - name: download processed artifact
         uses: actions/download-artifact@v4
         with:
@@ -250,8 +256,9 @@ jobs:
         with:
           add-paths: |
             data
-          branch: ${{ github.workflow }}-cron
+          base: ${{ github.event_name == 'schedule' && 'main' || '' }}
+          branch: ${{ inputs.location }}-cron
           commit-message: "chore(data): automated scraping"
           labels: "auto-approve-cron"
-          title: "${{ github.workflow }} data updates"
+          title: "${{ inputs.location }} data updates"
           token: ${{ steps.generate-token.outputs.token }}

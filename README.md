@@ -47,6 +47,13 @@ the state cutover (`--legacy-state`) but writes processed state only to DynamoDB
 After the migration has been applied and one successful cycle has been observed per
 location, remove the legacy marker files and the `--legacy-state` arguments together.
 
+Scheduled location runs check out `main` and open `auto-approve-cron` pull requests
+directly against `main` (production), whereas manual `workflow_dispatch` runs check
+out and target the dispatched branch (default `develop`, staging). `.github/workflows/downmerge.yaml`
+automatically merges pushes on `main` back into `develop` (and can also be dispatched
+manually) so staging stays current with menu updates, while `.github/workflows/upmerge.yaml`
+remains manual for promoting staging changes to `main`.
+
 ## How to contribute
 
 Please raise an issue or even create a pull request with any improvements or even a new location.
