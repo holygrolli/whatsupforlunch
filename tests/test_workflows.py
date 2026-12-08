@@ -89,6 +89,63 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("CLOUDFLARE_ACCOUNT_ID", readme)
         self.assertIn("Browser Run", readme)
 
+    def test_scheduled_location_pipeline_targets_main(self):
+        workflow = yaml.safe_load(
+            (WORKFLOWS / "location.yaml").read_text(encoding="utf-8")
+        )
+        expected_ref = "${{ github.event_name == 'schedule' && 'main' || '' }}"
+
+        for job_name in ("scrape_download", "process", "publish"):
+            with self.subTest(job=job_name):
+                steps = workflow["jobs"][job_name]["steps"]
+                checkout_steps = [
+                    s for s in steps if s.get("uses") == "actions/checkout@v4"
+                ]
+                self.assertEqual(len(checkout_steps), 1)
+                self.assertEqual(
+                    checkout_steps[0].get("with", {}).get("ref"),
+                    expected_ref,
+                )
+
+        publish_steps = workflow["jobs"]["publish"]["steps"]
+        pr_steps = [
+            s
+            for s in publish_steps
+            if s.get("uses") == "peter-evans/create-pull-request@v6"
+        ]
+        self.assertEqual(len(pr_steps), 1)
+        pr_with = pr_steps[0]["with"]
+        self.assertEqual(pr_with["base"], expected_ref)
+        self.assertEqual(pr_with["branch"], "${{ inputs.location }}-cron")
+        self.assertEqual(pr_with["title"], "${{ inputs.location }} data updates")
+
+    def test_downmerge_syncs_main_to_develop_safely(self):
+        workflow = yaml.safe_load(
+            (WORKFLOWS / "downmerge.yaml").read_text(encoding="utf-8")
+        )
+        triggers = workflow.get("on", workflow.get(True))
+        self.assertIn("workflow_dispatch", triggers)
+        self.assertEqual(triggers["push"]["branches"], ["main"])
+        self.assertEqual(
+            workflow["concurrency"],
+            {
+                "group": "downmerge-main-to-develop",
+                "cancel-in-progress": False,
+            },
+        )
+        steps = workflow["jobs"]["merge"]["steps"]
+        merge_steps = [s for s in steps if s.get("name") == "merge main to develop"]
+        self.assertEqual(len(merge_steps), 1)
+        script = merge_steps[0]["run"]
+        for expected in (
+            "set -Eeuo pipefail",
+            "git merge-base --is-ancestor origin/main develop",
+            "git merge --no-edit origin/main",
+            "git merge --abort",
+            "git push origin develop",
+        ):
+            self.assertIn(expected, script)
+
 
 if __name__ == "__main__":
     unittest.main()
