@@ -20,8 +20,8 @@ extract:
   max_tokens: 5000
   model:
     provider: openai
-    vision_model: gpt-4o-2024-08-06
-    text_model: azure/gpt-5-mini@francecentral
+    vision_model: azure/gpt-6-luna@swedencentral
+    text_model: azure/gpt-6-luna@swedencentral
 
 publish:
   week_key_from: first_date

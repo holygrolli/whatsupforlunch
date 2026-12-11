@@ -192,7 +192,7 @@ class TestMealChatExtraction(unittest.TestCase):
             self.assertTrue((Path(tmp) / "chatgpt.json").is_file())
             self.assertTrue((Path(tmp) / "chatgpt_usage.json").is_file())
             call = client.return_value.chat.completions.create.call_args
-            self.assertEqual(call.kwargs["model"], "azure/gpt-5-mini@francecentral")
+            self.assertEqual(call.kwargs["model"], "azure/gpt-6-luna@swedencentral")
             self.assertEqual(call.kwargs["max_completion_tokens"], 5000)
             self.assertNotIn("max_tokens", call.kwargs)
             self.assertNotIn("temperature", call.kwargs)
@@ -216,6 +216,7 @@ class TestMealChatExtraction(unittest.TestCase):
                 menu = chat.process_image()
             self.assertEqual(menu, payload)
             call = client.return_value.chat.completions.create.call_args
+            self.assertEqual(call.kwargs["model"], "azure/gpt-6-luna@swedencentral")
             content = call.kwargs["messages"][-1]["content"]
             self.assertEqual(content[1]["type"], "image_url")
             self.assertTrue(

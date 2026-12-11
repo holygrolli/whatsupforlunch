@@ -192,9 +192,22 @@ class TestLoadLocations(unittest.TestCase):
         self.assertTrue(extract["add_current_weekdays"])
         self.assertEqual(extract["max_tokens"], 5000)
         self.assertEqual(
-            extract["model"]["text_model"], "azure/gpt-5-mini@francecentral"
+            extract["model"]["text_model"], "azure/gpt-6-luna@swedencentral"
+        )
+        self.assertEqual(
+            extract["model"]["vision_model"], "azure/gpt-6-luna@swedencentral"
         )
         self.assertFalse(extract["add_current_date"])
+
+    def test_all_locations_and_variants_use_gpt6_luna(self):
+        expected = "azure/gpt-6-luna@swedencentral"
+        for loc in SUPPORTED_LOCATIONS:
+            cfg = load_location(loc)
+            for variant in cfg.variants:
+                model = variant["extract"]["model"]
+                self.assertEqual(model["provider"], "openai", loc)
+                self.assertEqual(model["text_model"], expected, loc)
+                self.assertEqual(model["vision_model"], expected, loc)
 
     def test_ttl_default_eight_weeks(self):
         for loc in SUPPORTED_LOCATIONS:
@@ -248,9 +261,9 @@ class TestEffectiveConfigEquivalence(unittest.TestCase):
     def test_galeria(self):
         cfg = load_location("galeria").default_variant
         model = cfg["extract"]["model"]
-        self.assertEqual(model["provider"], "google")
+        self.assertEqual(model["provider"], "openai")
         self.assertEqual(
-            model["vision_model"], "vertex/gemini-2.5-flash-lite@europe-central2"
+            model["vision_model"], "azure/gpt-6-luna@swedencentral"
         )
         self.assertEqual(cfg["extract"]["max_tokens"], 2000)
         self.assertEqual(cfg["scrape"]["type"], "static")
@@ -272,10 +285,10 @@ class TestEffectiveConfigEquivalence(unittest.TestCase):
 
     def test_ratskeller(self):
         cfg = load_location("ratskeller").default_variant
-        self.assertEqual(cfg["extract"]["model"]["provider"], "google")
+        self.assertEqual(cfg["extract"]["model"]["provider"], "openai")
         self.assertEqual(
             cfg["extract"]["model"]["vision_model"],
-            "vertex/gemini-2.5-flash-lite@europe-central2",
+            "azure/gpt-6-luna@swedencentral",
         )
         self.assertFalse(cfg["extract"]["add_current_date"])
         self.assertEqual(
@@ -299,7 +312,7 @@ class TestEffectiveConfigEquivalence(unittest.TestCase):
         self.assertEqual(variant["extract"]["input_file"], "image.png")
         self.assertEqual(
             variant["extract"]["model"]["vision_model"],
-            "vertex/gemini-2.5-flash-lite@europe-central2",
+            "azure/gpt-6-luna@swedencentral",
         )
         self.assertFalse(variant["extract"]["add_current_date"])
         self.assertEqual(variant["publish"]["week_key_from"], "week_key")

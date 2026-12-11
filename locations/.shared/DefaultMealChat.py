@@ -161,7 +161,7 @@ class DefaultMealChat:
         gpt_messages.append(
             {"role": "user", "content": self.userMessagePrefix + self.userMessage})
         print("gpt_messages: " + str(gpt_messages))
-        chat_completion = client.chat.completions.create(model="azure/gpt-5-mini@francecentral",
+        chat_completion = client.chat.completions.create(model="azure/gpt-6-luna@swedencentral",
                                                         messages=gpt_messages,
                                                         response_format={ "type":"text" },
                                                         seed=1,

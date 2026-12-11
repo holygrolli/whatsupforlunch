@@ -57,4 +57,4 @@ formats:
       add_current_date: true
       model:
         provider: openai
-        vision_model: gpt-4o-2024-08-06
+        vision_model: azure/gpt-6-luna@swedencentral

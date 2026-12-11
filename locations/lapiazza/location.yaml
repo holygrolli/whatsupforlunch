@@ -29,8 +29,8 @@ extract:
     that group. Do not invent meals or prices, and do not omit listed dishes.
   add_current_date: false
   model:
-    provider: google
-    vision_model: vertex/gemini-2.5-flash-lite@europe-central2
+    provider: openai
+    vision_model: azure/gpt-6-luna@swedencentral
 publish:
   week_key_from: week_key
 schedule:

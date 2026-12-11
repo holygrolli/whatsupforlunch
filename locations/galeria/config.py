@@ -18,6 +18,6 @@ config = {
 }
 prompt_overrides = {
     "addCurrentDate": True,
-    "model_provider": "google",
-    "visionModel": "vertex/gemini-2.5-flash-lite@europe-central2"
+    "model_provider": "openai",
+    "visionModel": "azure/gpt-6-luna@swedencentral"
 }
