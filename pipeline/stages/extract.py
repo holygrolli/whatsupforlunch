@@ -202,9 +202,9 @@ class MealChat:
         return messages
 
     def _write_output(self, chat_completion) -> dict:
-        prefix = self.output_prefix or (
+        prefix = (self.output_prefix or (
             f"{self.model_provider}_{self.vision_model}"
-        )
+        )).replace("/", "_")
         usage = chat_completion.usage
         with open(self.run_dir / f"{prefix}_usage.json", "w", encoding="utf-8") as fh:
             json.dump(

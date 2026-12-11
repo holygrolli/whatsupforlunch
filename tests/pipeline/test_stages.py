@@ -222,6 +222,28 @@ class TestMealChatExtraction(unittest.TestCase):
                 content[1]["image_url"]["url"].startswith("data:image/png;base64,")
             )
 
+    def test_write_output_sanitizes_slashes_in_model_name(self):
+        payload = {"2024-W01": [{"desc": "Pasta", "price": 4.9}]}
+        with TemporaryDirectory() as tmp:
+            chat = MealChat(
+                user_message="describe",
+                output_prefix="",
+                model_provider="google",
+                vision_model="vertex/gemini-2.5-flash-lite@europe-central2",
+                system_prompt="sys {MC_JSON_SCHEMA}",
+                json_schema="{}",
+                date_override="2024-01-04",
+                run_dir=tmp,
+            )
+            menu = chat._write_output(self._mock_completion(payload))
+            self.assertEqual(menu, payload)
+            self.assertTrue(
+                (Path(tmp) / "google_vertex_gemini-2.5-flash-lite@europe-central2.json").is_file()
+            )
+            self.assertTrue(
+                (Path(tmp) / "google_vertex_gemini-2.5-flash-lite@europe-central2_usage.json").is_file()
+            )
+
 
 class TestMealChatConfig(unittest.TestCase):
     def test_text_prompt_file_does_not_replace_prepared_input(self):

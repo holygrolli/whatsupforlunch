@@ -18,7 +18,7 @@ class DefaultMealChat:
                     max_tokens=5000,
                     promptOverrides=None):
         self.output_prefix = output_prefix
-        self.prompt_config = prompt_config
+        self.prompt_config = prompt_config.copy()
         print("prompt_config: " + str(self.prompt_config))
         if promptOverrides is not None:
             print("promptOverrides: " + str(promptOverrides))
@@ -99,6 +99,7 @@ class DefaultMealChat:
             prefix = self.output_prefix
         else:
             prefix = self.prompt_config["model_provider"] + "_" + self.prompt_config["visionModel"]
+        prefix = prefix.replace("/", "_")
         out = open(f"{prefix}_usage.json", "w")
         out.write(json.dumps(chat_completion.usage.to_dict(), indent=4, sort_keys=True))
         out.close()
