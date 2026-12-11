@@ -20,8 +20,8 @@ extract:
   add_current_date: true
   max_tokens: 2000
   model:
-    provider: google
-    vision_model: vertex/gemini-2.5-flash-lite@europe-central2
+    provider: openai
+    vision_model: azure/gpt-6-luna@swedencentral
 publish:
   week_key_from: first_date
 schedule:

@@ -81,7 +81,7 @@ scheduled run.
 La Piazza publishes its weekly Mittagskarte at a number-suffixed PDF link on its
 homepage. The `lapiazza` location follows the `mittagskarte.pdf` link, downloads
 the PDF, renders only its first page to an image, and extracts the weekly dishes
-with the same Gemini vision model used by the other image-based locations. Its
+with the same vision model used by the other image-based locations. Its
 caller workflow runs Sundays at 15:00 UTC (16:00/17:00 Leipzig time).
 
 ### Inline scraping with content fingerprints
