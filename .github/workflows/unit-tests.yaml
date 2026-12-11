@@ -1,0 +1,51 @@
+name: unit tests
+
+on:
+  pull_request:
+    paths:
+      - '**/*.py'
+      - 'pipeline/**'
+      - 'locations/**'
+      - 'tests/**'
+      - '.github/workflows/unit-tests.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  unit-tests:
+    name: run unit tests
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/holygrolli/whatsupforlunch:sha-9acaed8-2026-08-30
+    env:
+      OPENAI_COMPATIBLE_API_KEY: ${{ secrets.OPENAI_COMPATIBLE_API_KEY }}
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: run pipeline and workflow unit tests
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python -m unittest tests.test_workflows tests.pipeline.test_config tests.pipeline.test_stages -v
+      - name: run location AI extraction unit tests
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if [[ -z "${OPENAI_COMPATIBLE_API_KEY:-}" ]]; then
+            echo "::error::OPENAI_COMPATIBLE_API_KEY secret is not set" >&2
+            exit 1
+          fi
+          status=0
+          for dir in tests/*/; do
+            if [[ -f "${dir}test_chatgpt.py" ]]; then
+              echo "=== Running unit tests in ${dir} ==="
+              if ! (cd "$dir" && python -m unittest -v); then
+                echo "::error::Unit tests failed in ${dir}" >&2
+                status=1
+              fi
+            fi
+          done
+          exit "$status"

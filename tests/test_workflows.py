@@ -146,6 +146,29 @@ class WorkflowTests(unittest.TestCase):
         ):
             self.assertIn(expected, script)
 
+    def test_pr_unit_tests_workflow(self):
+        workflow_path = WORKFLOWS / "unit-tests.yaml"
+        self.assertTrue(workflow_path.is_file())
+        content = workflow_path.read_text(encoding="utf-8")
+        workflow = yaml.safe_load(content)
+        triggers = workflow.get("on", workflow.get(True))
+        self.assertIn("pull_request", triggers)
+        pr_paths = triggers["pull_request"]["paths"]
+        for expected_path in (
+            "**/*.py",
+            "pipeline/**",
+            "locations/**",
+            "tests/**",
+        ):
+            self.assertIn(expected_path, pr_paths)
+        self.assertNotIn("data/**", pr_paths)
+        self.assertNotIn("site/**", pr_paths)
+        self.assertIn("OPENAI_COMPATIBLE_API_KEY", content)
+        self.assertIn("tests.test_workflows", content)
+        self.assertIn("tests.pipeline.test_config", content)
+        self.assertIn("tests.pipeline.test_stages", content)
+        self.assertIn("test_chatgpt.py", content)
+
 
 if __name__ == "__main__":
     unittest.main()
