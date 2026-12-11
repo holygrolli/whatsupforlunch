@@ -199,3 +199,45 @@ The same command can be used for the other location directories. These tests wri
 only their response/usage files under `tests/<location>/`; do not run them as part of
 the default credential-free test suite. A configuration error exits with code `2`,
 a processing failure with `1`, and an unavailable DynamoDB backend with `3`.
+
+### UI visual regression tests
+
+Layout stability for the React site in `site/` is checked with Playwright visual
+snapshots (`site/tests/visual/layout.spec.mjs`) against the production bundle built
+via `npm run build:visual` and a frozen menu fixture (`site/tests/visual/fixtures/data.json`)
+extracted from real `data/` menus for `2026-10-29`, `2026-10-30`, and `2026-W44`:
+
+- Desktop (`1280x720`) full-page menu layout (`desktop-menus.png`)
+- Desktop (`1280x720`) viewport with the native date picker popup opened (`desktop-datepicker-open.png`), followed by switching to `2026-10-30`
+- Mobile (`390x844`) responsive full-page menu layout (`mobile-menus.png`)
+
+`2026-10-29` (`2026-W44`) is used so the calendar popup never renders a moving OS "today"
+highlight box and every branch of `site/src/App.js` (daily + weekly, daily only,
+weekly only, empty with and without details) is covered.
+
+Run visual regression checks locally inside the exact same pinned Playwright Docker
+image used by CI:
+
+```bash
+cd site
+npm run test:visual:docker
+```
+
+When intentionally changing the UI, update the reference PNGs in
+`site/tests/visual/__screenshots__/` either locally in Docker or via the manual
+**Update UI visual snapshots** (`.github/workflows/update-ui-snapshots.yaml`)
+GitHub Actions workflow (`workflow_dispatch`):
+
+```bash
+cd site
+npm run test:visual:update:docker
+```
+
+`.github/workflows/ui-visual-tests.yaml` automatically runs on every push/PR touching
+`site/**` (including Dependabot dependency PRs targeting `develop`). On mismatch,
+download the `ui-visual-diff-report` workflow artifact to inspect the HTML report and
+`*-expected.png` / `*-actual.png` / `*-diff.png` images. Keep `@playwright/test` in
+`site/package.json` pinned to the exact same version as the `mcr.microsoft.com/playwright`
+tag in `site/scripts/run-visual-docker.sh`, `.github/workflows/ui-visual-tests.yaml`, and
+`.github/workflows/update-ui-snapshots.yaml`.
+

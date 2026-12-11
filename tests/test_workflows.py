@@ -169,6 +169,59 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("tests.pipeline.test_stages", content)
         self.assertIn("test_chatgpt.py", content)
 
+    def test_ui_visual_tests_workflow(self):
+        workflow_path = WORKFLOWS / "ui-visual-tests.yaml"
+        self.assertTrue(workflow_path.is_file())
+        content = workflow_path.read_text(encoding="utf-8")
+        workflow = yaml.safe_load(content)
+        triggers = workflow.get("on", workflow.get(True))
+        self.assertIn("pull_request", triggers)
+        self.assertNotIn("branches-ignore", triggers["pull_request"])
+        self.assertIn("site/**", triggers["pull_request"]["paths"])
+        self.assertIn("push", triggers)
+        self.assertEqual(triggers["push"]["branches"], ["develop", "main"])
+        self.assertIn("site/**", triggers["push"]["paths"])
+        self.assertIn("workflow_dispatch", triggers)
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertIn("npm ci", content)
+        self.assertIn("npm run build:visual", content)
+        self.assertIn("npm run test:visual", content)
+        self.assertIn("actions/upload-artifact@v4", content)
+        self.assertIn("ui-visual-diff-report", content)
+
+    def test_update_ui_snapshots_workflow(self):
+        workflow_path = WORKFLOWS / "update-ui-snapshots.yaml"
+        self.assertTrue(workflow_path.is_file())
+        content = workflow_path.read_text(encoding="utf-8")
+        workflow = yaml.safe_load(content)
+        triggers = workflow.get("on", workflow.get(True))
+        self.assertEqual(list(triggers.keys()), ["workflow_dispatch"])
+        self.assertIn("commit-to-branch", content)
+        self.assertIn("github.ref_name == 'main'", content)
+        self.assertIn("npm run test:visual:update", content)
+        self.assertIn("peter-evans/create-pull-request@v6", content)
+
+    def test_playwright_package_matches_container_and_docker_script(self):
+        pkg = json.loads((ROOT / "site/package.json").read_text(encoding="utf-8"))
+        pw_version = pkg["devDependencies"]["@playwright/test"]
+        self.assertRegex(pw_version, r"^\d+\.\d+\.\d+$")
+        expected_image = f"mcr.microsoft.com/playwright:v{pw_version}-noble"
+
+        for rel_path in (
+            ".github/workflows/ui-visual-tests.yaml",
+            ".github/workflows/update-ui-snapshots.yaml",
+        ):
+            with self.subTest(file=rel_path):
+                workflow = yaml.safe_load((ROOT / rel_path).read_text(encoding="utf-8"))
+                job = next(iter(workflow["jobs"].values()))
+                self.assertEqual(job["container"]["image"], expected_image)
+
+        docker_script = (ROOT / "site/scripts/run-visual-docker.sh").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(expected_image, docker_script)
+        self.assertIn(f'EXPECTED_PW_VERSION="{pw_version}"', docker_script)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,7 +22,12 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "build:visual": "PUBLIC_URL= REACT_APP_VERSION=SNAPSHOT REACT_APP_HASH=main react-scripts build",
     "test": "react-scripts test",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "test:visual:docker": "bash scripts/run-visual-docker.sh",
+    "test:visual:update:docker": "bash scripts/run-visual-docker.sh --update-snapshots",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
@@ -42,5 +47,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
   }
 }

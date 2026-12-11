@@ -1,0 +1,75 @@
+name: UI visual tests
+
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/ui-visual-tests.yaml'
+  push:
+    branches:
+      - 'develop'
+      - 'main'
+    paths:
+      - 'site/**'
+      - '.github/workflows/ui-visual-tests.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visual-tests:
+    name: visual regression tests
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --ipc=host
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify Playwright version matches container
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          expected="1.66.0"
+          actual=$(node -p "require('./site/package.json').devDependencies['@playwright/test']")
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::@playwright/test ($actual) does not match container image version ($expected). Update both together." >&2
+            exit 1
+          fi
+      - name: Install dependencies
+        working-directory: site
+        run: npm ci
+      - name: Build production bundle for visual tests
+        working-directory: site
+        run: npm run build:visual
+      - name: Run Playwright visual stability tests
+        working-directory: site
+        run: npm run test:visual
+      - name: Upload visual diff artifacts
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-visual-diff-report
+          retention-days: 14
+          if-no-files-found: ignore
+          path: |
+            site/playwright-report
+            site/test-results
+      - name: Write failure summary
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          {
+            echo "## UI visual regression check failed"
+            echo ""
+            echo "Download the **ui-visual-diff-report** artifact from this workflow run to inspect the Playwright HTML report and \`*-expected.png\` / \`*-actual.png\` / \`*-diff.png\` images."
+            echo ""
+            echo "If the visual change is intentional, regenerate the baseline snapshots inside the pinned Playwright container:"
+            echo ""
+            echo '```bash'
+            echo 'cd site && npm run test:visual:update:docker'
+            echo '```'
+            echo ""
+            echo "Or manually run the **Update UI visual snapshots** GitHub Actions workflow against your branch."
+          } >> "$GITHUB_STEP_SUMMARY"
