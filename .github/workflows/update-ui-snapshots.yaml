@@ -1,0 +1,114 @@
+name: Update UI visual snapshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      strategy:
+        description: How to publish updated reference screenshots
+        required: true
+        type: choice
+        default: pull_request
+        options:
+          - pull_request
+          - commit-to-branch
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-snapshots:
+    name: update visual reference snapshots
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --ipc=host
+    steps:
+      - name: Guard direct commits to main
+        if: ${{ inputs.strategy == 'commit-to-branch' && github.ref_name == 'main' }}
+        shell: bash
+        run: |
+          echo "::error::commit-to-branch cannot target main; use pull_request strategy instead." >&2
+          exit 1
+      - uses: tibdex/github-app-token@v2
+        id: generate-token
+        with:
+          app_id: ${{ secrets.TOKEN_APP_ID }}
+          private_key: ${{ secrets.TOKEN_APP_PRIVATE_KEY }}
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.generate-token.outputs.token }}
+          fetch-depth: 0
+      - name: Configure git safe directory
+        shell: bash
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Verify Playwright version matches container
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          expected="1.66.0"
+          actual=$(node -p "require('./site/package.json').devDependencies['@playwright/test']")
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::@playwright/test ($actual) does not match container image version ($expected). Update both together." >&2
+            exit 1
+          fi
+      - name: Install dependencies
+        working-directory: site
+        run: npm ci
+      - name: Build production bundle for visual tests
+        working-directory: site
+        run: npm run build:visual
+      - name: Update reference screenshots
+        working-directory: site
+        run: npm run test:visual:update
+      - name: Verify updated reference screenshots pass
+        working-directory: site
+        run: npm run test:visual
+      - name: Check for snapshot changes
+        id: snapshot-status
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if [[ -n "$(git status --porcelain -- site/tests/visual/__screenshots__)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Create Pull Request with updated snapshots
+        if: ${{ steps.snapshot-status.outputs.changed == 'true' && inputs.strategy == 'pull_request' }}
+        uses: peter-evans/create-pull-request@v6
+        with:
+          add-paths: site/tests/visual/__screenshots__
+          base: ${{ github.ref_name }}
+          branch: chore/update-ui-snapshots-${{ github.ref_name }}
+          commit-message: "test(site): update UI visual regression snapshots"
+          title: "test(site): update UI visual regression snapshots"
+          delete-branch: true
+          token: ${{ steps.generate-token.outputs.token }}
+          body: |
+            Regenerates the Playwright UI visual regression reference screenshots inside `mcr.microsoft.com/playwright:v1.66.0-noble`.
+
+            Please review every changed PNG diff inline in the **Files changed** tab before merging.
+      - name: Commit and push updated snapshots to branch
+        if: ${{ steps.snapshot-status.outputs.changed == 'true' && inputs.strategy == 'commit-to-branch' }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if ! git config user.name > /dev/null; then
+            git config user.name "holygrolli"
+          fi
+          if ! git config user.email > /dev/null; then
+            git config user.email "holygrolli@users.noreply.github.com"
+          fi
+          git add -- site/tests/visual/__screenshots__
+          git commit -m "test(site): update UI visual regression snapshots"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Upload Playwright report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: update-ui-snapshots-report
+          retention-days: 14
+          if-no-files-found: ignore
+          path: site/playwright-report

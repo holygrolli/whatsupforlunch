@@ -21,3 +21,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# playwright visual tests
+/playwright-report
+/test-results
+/blob-report
