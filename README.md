@@ -38,10 +38,10 @@ python -m pipeline ratskeller migrate-state
 python -m pipeline ratskeller migrate-state --apply
 ```
 
-The eight scheduled locations are orchestrated by the single
+The nine scheduled locations are orchestrated by the single
 `.github/workflows/location.yaml` workflow. A manual dispatch accepts `all` or one
 of `augustiner`, `emilundmoritz`, `galeria`, `lapiazza`, `lecasino`, `leos`,
-`moritzbastei`, and `ratskeller`. The workflow keeps a temporary dual-read of legacy
+`maxenk`, `moritzbastei`, and `ratskeller`. The workflow keeps a temporary dual-read of legacy
 marker files during
 the state cutover (`--legacy-state`) but writes processed state only to DynamoDB.
 After the migration has been applied and one successful cycle has been observed per
@@ -83,6 +83,14 @@ homepage. The `lapiazza` location follows the `mittagskarte.pdf` link, downloads
 the PDF, renders only its first page to an image, and extracts the weekly dishes
 with the same vision model used by the other image-based locations. Its
 caller workflow runs Sundays at 15:00 UTC (16:00/17:00 Leipzig time).
+
+### Max Enk
+
+Max Enk publishes its weekly Laurentius Mittagsmenü as a date-stamped PDF in a
+WordPress file block at `https://max-enk.de/mittagskarte/`. The `maxenk` location
+follows the PDF link, renders page 1 to PNG, and extracts the weekly dishes
+with the vision model. Its caller workflow runs Mondays at 08:30 UTC (09:30 CET
+/ 10:30 CEST).
 
 ### Inline scraping with content fingerprints
 
@@ -170,7 +178,7 @@ act --pull=false \
 
 Change `event_local.json`'s `inputs.location` to another supported location for a
 second run. Use one location at a time when testing with a real model; `all` can
-make eight live discovery/model runs. The run artifacts include the pipeline manifest
+make nine live discovery/model runs. The run artifacts include the pipeline manifest
 and are written below `artifacts/`. The `act` event intentionally bypasses AWS and
 PR creation; a GitHub scheduled/manual run without that marker uses DynamoDB and the
 normal app-token/create-pull-request publication path.

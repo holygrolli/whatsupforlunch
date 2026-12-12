@@ -109,10 +109,17 @@ jobs:
       - name: build data.json
         shell: bash
         run: |
+          set -Eeuo pipefail
+          shopt -s nullglob
           mkdir -p tmp-data
           for loc in $(ls -1 data);
           do
-            jq '.offers = inputs' data/${loc}/details.json <(jq -s 'reduce .[] as $item ({}; . * $item)' data/${loc}/2*.json) > tmp-data/merged_${loc}.json
+            offer_files=(data/${loc}/2*.json)
+            if (( ${#offer_files[@]} > 0 )); then
+              jq '.offers = inputs' data/${loc}/details.json <(jq -s 'reduce .[] as $item ({}; . * $item)' "${offer_files[@]}") > tmp-data/merged_${loc}.json
+            else
+              jq '.offers = {}' data/${loc}/details.json > tmp-data/merged_${loc}.json
+            fi
           done
           jq -c --slurpfile locations <(cat tmp-data/merged_*.json | jq -s) '.locations = $locations[0]' <(echo '{"locations": ""}') > site/public/data.json
       - name: Set build version

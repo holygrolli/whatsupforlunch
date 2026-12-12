@@ -1,0 +1,45 @@
+schema_version: 1
+name: Max Enk
+enabled: true
+website:
+  url: https://max-enk.de/mittagskarte/
+  details:
+    - Mittagsangebot 12 - 15 Uhr
+scrape:
+  type: scrapy
+  spider:
+    allowed_domains: [max-enk.de, www.max-enk.de]
+    link_xpath: '//div[contains(@class, "wp-block-file")]//a[contains(translate(@href, "PDF", "pdf"), ".pdf")]/@href'
+download:
+  formats: [pdf]
+# pdftoppm with singlefile renders page 1. The Max Enk Mittagskarte PDF is a
+# single-page weekly menu with embedded "100% vegi" badges and custom fonts, so
+# rendering to PNG and using vision extraction preserves layout and markers.
+prepare:
+  - pdftoppm: { resolution: 150, format: png, singlefile: true }
+extract:
+  type: vision
+  input_file: image.png
+  prompt: >-
+    Read this image of Max Enk's weekly lunch menu (Laurentius Mittagsmenü).
+    Use the printed calendar week and date range (for example "KW 50",
+    "Montag, 07.12.2026 bis Freitag, 11.12.2026") to determine the ISO 8601
+    week key (for example "2026-W50"). All listed dishes are weekly offers for
+    the full printed period, not day-specific offers. Return a JSON object with
+    that single ISO 8601 week key and a list of meal objects with "desc" and
+    numeric "price" fields. Extract every listed dish across all sections
+    (Vorspeisen, Hauptgerichte, Nachspeisen) as well as any 3-Gang-Menü offers
+    at the bottom. Prefix each individual course dish with its section
+    ("Vorspeise: ", "Hauptgericht: ", "Nachspeise: "), combine the dish name
+    and its description into one clean line without line breaks, and append
+    " (vegi)" when the dish is marked with the "100% vegi" badge. Do not invent
+    meals or prices, and do not omit listed dishes.
+  add_current_date: false
+  model:
+    provider: openai
+    vision_model: azure/gpt-6-luna@swedencentral
+publish:
+  week_key_from: week_key
+schedule:
+  # Monday 08:30 UTC = 09:30 CET / 10:30 CEST (Leipzig time).
+  cron: '30 8 * * 1'

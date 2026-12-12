@@ -27,6 +27,7 @@ SUPPORTED_LOCATIONS = (
     "lapiazza",
     "lecasino",
     "leos",
+    "maxenk",
     "moritzbastei",
     "ratskeller",
 )

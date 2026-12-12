@@ -18,6 +18,7 @@ LOCATION_CRONS = {
     "lapiazza": ("lapiazza.yaml", "0 19 * * 0"),
     "lecasino": ("lecasino.yaml", "45 7 * * 1"),
     "leos": ("leos.yaml", "30 7 * * 1"),
+    "maxenk": ("maxenk.yaml", "30 8 * * 1"),
     "moritzbastei": ("moritzbastai.yaml", "0 9 * * 2"),
     "ratskeller": ("ratskeller.yaml", "0 14 * * 0"),
 }
@@ -221,6 +222,11 @@ class WorkflowTests(unittest.TestCase):
         )
         self.assertIn(expected_image, docker_script)
         self.assertIn(f'EXPECTED_PW_VERSION="{pw_version}"', docker_script)
+
+    def test_site_workflow_handles_locations_without_offer_files(self):
+        content = (WORKFLOWS / "site.yaml").read_text(encoding="utf-8")
+        self.assertIn("shopt -s nullglob", content)
+        self.assertIn("jq '.offers = {}'", content)
 
 
 if __name__ == "__main__":
