@@ -16,6 +16,7 @@ on:
           - lapiazza
           - lecasino
           - leos
+          - maxenk
           - moritzbastei
           - ratskeller
   # Cron cannot be parameterized in a reusable workflow.  Each thin caller
@@ -103,7 +104,7 @@ jobs:
           mkdir -p tmp
           touch tmp/.pipeline-artifact-placeholder
           if [[ "$LOCATION" == "all" ]]; then
-            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos moritzbastei ratskeller)
+            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller)
           else
             locations=("$LOCATION")
           fi
@@ -159,7 +160,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           if [[ "$LOCATION" == "all" ]]; then
-            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos moritzbastei ratskeller)
+            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller)
           else
             locations=("$LOCATION")
           fi
@@ -222,7 +223,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           if [[ "$LOCATION" == "all" ]]; then
-            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos moritzbastei ratskeller)
+            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller)
           else
             locations=("$LOCATION")
           fi

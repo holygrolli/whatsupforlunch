@@ -177,10 +177,10 @@ class TestSchemaValidation(unittest.TestCase):
 
 
 class TestLoadLocations(unittest.TestCase):
-    def test_all_eight_locations_validate(self):
+    def test_all_nine_locations_validate(self):
         cfgs = load_all()
         self.assertEqual(set(cfgs), set(SUPPORTED_LOCATIONS))
-        self.assertEqual(len(cfgs), 8)
+        self.assertEqual(len(cfgs), 9)
 
     def test_unknown_location(self):
         with self.assertRaisesRegex(ConfigError, "unknown location"):
@@ -323,6 +323,30 @@ class TestEffectiveConfigEquivalence(unittest.TestCase):
         self.assertEqual(cfg["extract"]["type"], "vision")
         self.assertEqual(cfg["publish"]["week_key_from"], "current_week")
         self.assertEqual(cfg["prepare"], [])
+
+    def test_maxenk(self):
+        cfg = load_location("maxenk")
+        variant = cfg.default_variant
+        self.assertEqual(variant["scrape"]["type"], "scrapy")
+        spider = variant["scrape"]["spider"]
+        self.assertEqual(spider["allowed_domains"], ["max-enk.de", "www.max-enk.de"])
+        self.assertIn("wp-block-file", spider["link_xpath"])
+        self.assertIn(".pdf", spider["link_xpath"])
+        self.assertNotIn("count", spider)
+        self.assertEqual(variant["download"]["formats"], ["pdf"])
+        self.assertEqual(variant["prepare"], [
+            {"pdftoppm": {"resolution": 150, "format": "png", "singlefile": True}}
+        ])
+        self.assertEqual(variant["extract"]["type"], "vision")
+        self.assertEqual(variant["extract"]["input_file"], "image.png")
+        self.assertEqual(variant["extract"]["model"]["provider"], "openai")
+        self.assertEqual(
+            variant["extract"]["model"]["vision_model"],
+            "azure/gpt-6-luna@swedencentral",
+        )
+        self.assertFalse(variant["extract"]["add_current_date"])
+        self.assertEqual(variant["publish"]["week_key_from"], "week_key")
+        self.assertEqual(cfg.schedule["cron"], "30 8 * * 1")
 
     def test_moritzbastei(self):
         cfg = load_location("moritzbastei").default_variant

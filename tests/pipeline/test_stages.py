@@ -627,6 +627,46 @@ class TestScrapeStage(unittest.TestCase):
         self.assertEqual(diagnostics[0]["status"], 403)
         self.assertIn("Access denied", diagnostics[0]["body"])
 
+    def test_maxenk_spider_extracts_and_deduplicates_pdf_link(self):
+        try:
+            from scrapy.http import HtmlResponse
+        except ModuleNotFoundError:
+            self.skipTest("Scrapy is provided by the production image")
+
+        from pipeline.config import load_location
+
+        variant = load_location("maxenk").default_variant
+        spider_class = _build_spider_class(
+            variant["scrape"]["spider"],
+            "https://max-enk.de/mittagskarte/",
+        )
+        pdf_url = "https://max-enk.de/wp-content/uploads/2026/12/Mittag-26_12_07.pdf"
+        html = f"""
+        <html><body>
+          <a href="https://max-enk.de/datenschutz">Datenschutz</a>
+          <div data-wp-interactive="core/file" class="wp-block-file">
+            <object class="wp-block-file__embed" data="{pdf_url}" type="application/pdf"></object>
+            <a id="wp-block-file--media-1" href="{pdf_url}">Mittag 26_12_07</a>
+            <a href="{pdf_url}" class="wp-block-file__button wp-element-button" download>Herunterladen</a>
+          </div>
+        </body></html>
+        """.encode("utf-8")
+        spider = spider_class(items=[])
+        response = HtmlResponse(
+            url="https://max-enk.de/mittagskarte/",
+            body=html,
+            encoding="utf-8",
+        )
+        yielded = list(spider.parse(response))
+        self.assertEqual(yielded, [{"link": pdf_url}, {"link": pdf_url}])
+        with mock.patch(
+            "pipeline.stages.scrape.run_scrapy_spider",
+            return_value=yielded,
+        ):
+            result = scrape(variant, "https://max-enk.de/mittagskarte/", state=FakeState())
+        self.assertEqual(result["links"], [pdf_url])
+        self.assertEqual(result["new_links"], [pdf_url])
+
 
 class TestVariantSelection(unittest.TestCase):
     """Plan section 3.5: win / loss / no-new-content / exhausted cases."""

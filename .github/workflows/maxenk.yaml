@@ -1,0 +1,19 @@
+name: maxenk
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Monday 08:30 UTC = 09:30 CET / 10:30 CEST (Leipzig time).
+    - cron: '30 8 * * 1'
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: write
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/location.yaml
+    with:
+      location: maxenk
+    secrets: inherit
