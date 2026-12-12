@@ -40,6 +40,9 @@ jobs:
       - name: Install dependencies
         working-directory: site
         run: npm ci
+      - name: Run JS unit tests
+        working-directory: site
+        run: npm test
       - name: Build production bundle for visual tests
         working-directory: site
         run: npm run build:visual

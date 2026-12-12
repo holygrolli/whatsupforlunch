@@ -212,7 +212,7 @@ extracted from real `data/` menus for `2026-10-29`, `2026-10-30`, and `2026-W44`
 - Mobile (`390x844`) responsive full-page menu layout (`mobile-menus.png`)
 
 `2026-10-29` (`2026-W44`) is used so the calendar popup never renders a moving OS "today"
-highlight box and every branch of `site/src/App.js` (daily + weekly, daily only,
+highlight box and every branch of `site/src/App.jsx` (daily + weekly, daily only,
 weekly only, empty with and without details) is covered.
 
 Run visual regression checks locally inside the exact same pinned Playwright Docker
