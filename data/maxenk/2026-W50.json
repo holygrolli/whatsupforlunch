@@ -1,0 +1,48 @@
+{
+  "2026-W50": [
+    {
+      "desc": "Vorspeise: Pulled Pork mit Mehrkornbrot, Balsamico-Zwetschge und Feldsalat",
+      "price": 8.0
+    },
+    {
+      "desc": "Vorspeise: Zwiebelsuppe dazu Parmesanröstbrot (vegi)",
+      "price": 7.0
+    },
+    {
+      "desc": "Hauptgericht: Fisch-Potpourri dazu Asiagemüse und Kräuterreis",
+      "price": 18.0
+    },
+    {
+      "desc": "Hauptgericht: Sächsische Rinderroulade zart geschmort mit Wirsing mit Georg-Senf Kartoffelstampf und Schmorjus",
+      "price": 18.0
+    },
+    {
+      "desc": "Hauptgericht: Currywurst vom Metzger Max vom Kalb und Strohschwein oder vegan in Ingo-Holland-Currysoße dazu Pommes frites und kleiner Spitzkohlsalat",
+      "price": 15.0
+    },
+    {
+      "desc": "Hauptgericht: Fregola-Sarda-Champignonpfanne mit heimischem Wurzelgemüse, wildem Brokkoli und Parmesan (vegi)",
+      "price": 16.0
+    },
+    {
+      "desc": "Nachspeise: Mascarpone-Parfait dazu eingeweckte Mirabelle und Schokoladensoße (vegi)",
+      "price": 7.0
+    },
+    {
+      "desc": "Nachspeise: Zweierlei Sorbets mit eingeweckter Aprikose (vegi)",
+      "price": 6.5
+    },
+    {
+      "desc": "Nachspeise: Kleine Käsevariation mit Feigensenf und Brot von der Bäckerei Eßrich (vegi)",
+      "price": 7.0
+    },
+    {
+      "desc": "3-Gang-Menü: Vorspeise / Fisch oder Fleisch / Dessert",
+      "price": 30.0
+    },
+    {
+      "desc": "3-Gang-Menü: Vorspeise / vegetarisch oder Currywurst / Dessert",
+      "price": 27.0
+    }
+  ]
+}
