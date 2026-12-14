@@ -1,0 +1,112 @@
+{
+  "2026-12-14": [
+    {
+      "desc": "Pasta mit Putengeschnetzeltem",
+      "price": 6.99
+    },
+    {
+      "desc": "Farfalle mit Thunfisch mit roten Zwiebeln,Oliven und Tomaten",
+      "price": 6.99
+    }
+  ],
+  "2026-12-15": [
+    {
+      "desc": "Gefüllte Paprika mit Hackfleisch, Kartoffeln,Tomatensoße",
+      "price": 6.99
+    },
+    {
+      "desc": "Milchreis mit Kirschragout und Zimtzucker",
+      "price": 6.99
+    }
+  ],
+  "2026-12-16": [
+    {
+      "desc": "Schweineschnitzel, Blumenkohl, Sauce Hollandaise und Salzkartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Blumenkohl-Kartoffel-Auflauf",
+      "price": 6.99
+    }
+  ],
+  "2026-12-17": [
+    {
+      "desc": "Thüringer Rostbrätl,Bratkartoffeln,Zwiebelgemüse",
+      "price": 6.99
+    },
+    {
+      "desc": "Backfisch,Kartoffelstampf, Dillsauce",
+      "price": 6.99
+    }
+  ],
+  "2026-12-18": [
+    {
+      "desc": "Schweinegeschnetzeltes \"Züricher Art\"an 2 Kartoffelrösti",
+      "price": 6.99
+    },
+    {
+      "desc": "3 Eierkuchen mit frischem Apfelkompott und Zimtzucker",
+      "price": 6.99
+    }
+  ],
+  "2026-12-21": [
+    {
+      "desc": "Leber Schwein, Kartoffelstampf, Zwiebelgemüse",
+      "price": 6.99
+    },
+    {
+      "desc": "Spaghetti mit Kürbisrahm,geriebenen Hirtenkäse & Rucola",
+      "price": 6.99
+    }
+  ],
+  "2026-12-22": [
+    {
+      "desc": "Hähnchenroulade gefüllt mit Spinat und gerösteten Nüssen an Kräuterreis",
+      "price": 6.99
+    },
+    {
+      "desc": "Lachsgemüse-Pfanne an Kräuterreis",
+      "price": 6.99
+    }
+  ],
+  "2026-12-23": [
+    {
+      "desc": "Schweineschnitzel Hamburger Art dazu Bratkartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Feine Matjesfilets an Bratkartoffeln dazu hausgemachte Remouladensoße",
+      "price": 6.99
+    }
+  ],
+  "2026-12-24": [],
+  "2026-12-25": [],
+  "2026-W51": [
+    {
+      "desc": "Spirelli Bolognese,Käse",
+      "price": 5.5
+    },
+    {
+      "desc": "Spaghetti mit Kürbisrahm,geriebenen Hirtenkäse & Rucola",
+      "price": 5.5
+    },
+    {
+      "desc": "Spaghetti Cabonara",
+      "price": 5.5
+    }
+  ],
+  "2026-W52": [
+    {
+      "desc": "Avocado- Basilikum Pasta mit Kirschtomaten",
+      "price": 5.5
+    },
+    {
+      "desc": "Farfalle mit Championrahmsoße",
+      "price": 5.5
+    },
+    {
+      "desc": "Penne , Wurstgulasch",
+      "price": 5.5
+    }
+  ]
+}
