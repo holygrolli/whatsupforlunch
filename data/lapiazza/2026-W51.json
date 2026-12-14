@@ -1,0 +1,52 @@
+{
+  "2026-W51": [
+    {
+      "desc": "Stracciatella alla romana — Italienische Brühe mit feinen Eierflocken und Parmesan (2,6,14)",
+      "price": 7.5
+    },
+    {
+      "desc": "Penne alla boscaiola — Mit Champignons, Kochschinken und Erbsen (3,7,12,16)",
+      "price": 7.5
+    },
+    {
+      "desc": "Maccheroni ai quattro formaggi — In cremiger Vier-Käse-Sauce (3,7,12,16)",
+      "price": 7.5
+    },
+    {
+      "desc": "Pizza Spinaci e Gorgonzola — Mit Tomatensauce, Mozzarella, Spinat und Gorgonzola (3,12,16)",
+      "price": 7.5
+    },
+    {
+      "desc": "Spaghetti alla Corte d'Assise — In pikanter Tomatensauce mit Knoblauch und Chili (3,12,16)",
+      "price": 8.0
+    },
+    {
+      "desc": "Gnocchi cacio e pepe — Kartoffelgnocchi mit Pecorino und schwarzem Pfeffer (3,7,12,16)",
+      "price": 8.0
+    },
+    {
+      "desc": "Pizza Pancetta e Funghi — Mit italienischem Bauchspeck und Funghi (2,3,12,16)",
+      "price": 8.0
+    },
+    {
+      "desc": "Gegrilltes Hähnchenbrustfilet — Auf cremigem Parmesanrisotto (2,6,16)",
+      "price": 8.0
+    },
+    {
+      "desc": "Tagliatelle mit Calamari — Mit Auberginen und Cherrytomaten (2,12,20)",
+      "price": 12.5
+    },
+    {
+      "desc": "Pizza al salmone affumicato — Mit Räucherlachs, frischem Rucola und Cherrytomaten (3,12,16,21)",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Doradenfilet — Mit feiner Zitronensauce und Tagesbeilage (2,21)",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Rumpsteak — Mit unserer Tagesbeilage (2,6,12)",
+      "price": 12.5
+    }
+  ]
+}
