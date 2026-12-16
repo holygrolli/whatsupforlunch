@@ -1,0 +1,69 @@
+{
+  "2026-12-14": [],
+  "2026-12-15": [
+    {
+      "desc": "Schweineschnitzel gefüllt mit Schinken und Käse, dazu Rahmerbsen und Bratkartoffeln",
+      "price": 10.5
+    },
+    {
+      "desc": "Eier in Honig-Senf-Soße, dazu Salzkartoffeln, frittierte Petersilie und Gurkensalat (veget.)",
+      "price": 8.9
+    }
+  ],
+  "2026-12-16": [
+    {
+      "desc": "Hähnchenbrust \"Jerk Style\" auf buntem Grillgemüse mit Tomatensalsa",
+      "price": 9.8
+    },
+    {
+      "desc": "Karotten-Pfanne mit Zuckerschoten, Kartoffeln und Petersilie, dazu geröstete Sonnenblumenkerne und Hirtenkäse (veget.)",
+      "price": 9.2
+    }
+  ],
+  "2026-12-17": [
+    {
+      "desc": "Currywurst \"Nach Art des Hauses\" mit Kartoffelecken und Salatbeilage",
+      "price": 9.8
+    },
+    {
+      "desc": "Waldpilzgulasch mit Kräuterspätzle und Röstzwiebeln (veget.)",
+      "price": 9.2
+    }
+  ],
+  "2026-12-18": [
+    {
+      "desc": "Gebackenes Seelachsfilet mit Remoulade, Salzkartoffeln und Gurkensalat",
+      "price": 9.9
+    },
+    {
+      "desc": "Hähnchengeschnetzeltes nach \"Züricher Art\" mit Champignons, dazu Kräuterreis",
+      "price": 9.8
+    }
+  ],
+  "2026-W51": [
+    {
+      "desc": "Pasta mit Petersilien-Macadamia-Pesto, dazu Karottenchips (veget.) und Parmesan",
+      "price": 10.9
+    },
+    {
+      "desc": "Kürbis-Lasagne überbacken mit Mozzarella und Mandeln (veget.)",
+      "price": 12.9
+    },
+    {
+      "desc": "Hähnchengratin mit Penne und gebratener Zucchini, in pikanter Tomatensoße, überbacken mit Hirtenkäse",
+      "price": 12.9
+    },
+    {
+      "desc": "Soljanka mit Schmand und Baguette (klein)",
+      "price": 3.9
+    },
+    {
+      "desc": "Soljanka mit Schmand und Baguette (groß)",
+      "price": 6.9
+    },
+    {
+      "desc": "Hähnchengeschnetzeltes \"Züricher Art\" mit Champignons, dazu Kräuterreis (Extra ab 15 Uhr)",
+      "price": 12.9
+    }
+  ]
+}
