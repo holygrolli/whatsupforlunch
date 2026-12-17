@@ -1,0 +1,32 @@
+{
+  "2026-12-14": [
+    {
+      "desc": "Sub des Tages: Italian B.M.T.® mit Salami, Schinken und Peperonisalami",
+      "price": 3.99
+    }
+  ],
+  "2026-12-15": [
+    {
+      "desc": "Sub des Tages: Nacho Chicken mit Chicken in knuspriger Nacho-Panade",
+      "price": 3.99
+    }
+  ],
+  "2026-12-16": [
+    {
+      "desc": "Sub des Tages: Plant-based Chicken Teriyaki mit süß-würziger Teriyaki-Marinade",
+      "price": 3.99
+    }
+  ],
+  "2026-12-17": [
+    {
+      "desc": "Sub des Tages: Chicken Fajita mit würzig mariniertem Chicken",
+      "price": 3.99
+    }
+  ],
+  "2026-12-18": [
+    {
+      "desc": "Sub des Tages: Tuna mit Thunfischcreme und frischem Gemüse",
+      "price": 3.99
+    }
+  ]
+}
