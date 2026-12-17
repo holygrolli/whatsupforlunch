@@ -1,0 +1,19 @@
+name: subway
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Sunday 16:00 UTC = 17:00 CET / 18:00 CEST (Leipzig time).
+    - cron: '0 16 * * 0'
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: write
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/location.yaml
+    with:
+      location: subway
+    secrets: inherit

@@ -551,6 +551,31 @@ class TestScrapeStage(unittest.TestCase):
         self.assertEqual(yielded[0]["div"], "Woche 1.1. - 5.1.")
         self.assertIn("Soup", yielded[0]["html"])
 
+    def test_generated_spider_inline_fingerprint_week_period(self):
+        """A static page with ``link_fingerprint_period: week`` is tracked per
+        target week so it is processed again every week."""
+        try:
+            from scrapy.http import HtmlResponse
+        except ModuleNotFoundError:
+            self.skipTest("Scrapy is provided by the production image")
+
+        url = "https://www.subway.com/de-de/campaigns/suboftheday"
+        spider_class = _build_spider_class(
+            {"link_xpath": "//main", "inline": True, "link_fingerprint_period": "week"},
+            url,
+        )
+        spider = spider_class(items=[])
+        response = HtmlResponse(
+            url=url,
+            body="<main><h2>Montag – Italian B.M.T.®</h2></main>".encode("utf-8"),
+            encoding="utf-8",
+        )
+        with mock.patch("pipeline.stages.scrape._target_week", return_value="2026-W52"):
+            yielded = list(spider.parse(response))
+        self.assertEqual(yielded[0]["link"], f"{url}#2026-W52")
+        self.assertIn("Italian", yielded[0]["html"])
+        self.assertEqual(filename_for_link(yielded[0]["link"], ".html"), "suboftheday.html")
+
     def test_generated_spider_inline_fingerprint_falls_back_to_page_url(self):
         """A missing/empty fingerprint result must not produce an empty link;
         the page URL remains the fallback identity."""

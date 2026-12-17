@@ -21,6 +21,7 @@ LOCATION_CRONS = {
     "maxenk": ("maxenk.yaml", "30 8 * * 1"),
     "moritzbastei": ("moritzbastai.yaml", "0 9 * * 2"),
     "ratskeller": ("ratskeller.yaml", "0 14 * * 0"),
+    "subway": ("subway.yaml", "0 16 * * 0"),
 }
 OLD_WORKFLOW_MARKERS = (
     "scraped_done",

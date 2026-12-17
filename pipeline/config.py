@@ -30,6 +30,7 @@ SUPPORTED_LOCATIONS = (
     "maxenk",
     "moritzbastei",
     "ratskeller",
+    "subway",
 )
 
 SCRAPE_TYPES = ("scrapy", "static", "meta_refresh")
@@ -209,6 +210,18 @@ def _validate_variant(variant: dict, context: str, full: bool) -> None:
                     f"scrape.spider.link_fingerprint_xpath in '{context}' is only "
                     "meaningful with inline: true"
                 )
+            period = spider.get("link_fingerprint_period")
+            if period is not None:
+                if period != "week":
+                    raise ConfigError(
+                        f"scrape.spider.link_fingerprint_period in '{context}' "
+                        f"must be 'week', got {period!r}"
+                    )
+                if not spider.get("inline"):
+                    raise ConfigError(
+                        f"scrape.spider.link_fingerprint_period in '{context}' is "
+                        "only meaningful with inline: true"
+                    )
             _check_type(spider, "count", int, f"{context}.scrape.spider")
         if stype in ("static", "meta_refresh"):
             _check_type(scrape, "url", str, f"{context}.scrape")

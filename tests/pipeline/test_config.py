@@ -113,6 +113,16 @@ class TestSchemaValidation(unittest.TestCase):
         with self.assertRaisesRegex(ConfigError, "link_fingerprint_xpath"):
             validate(raw, "test")
 
+    def test_link_fingerprint_period_must_be_week_and_inline(self):
+        for spider in (
+            {"link_xpath": "//main", "inline": True, "link_fingerprint_period": "day"},
+            {"link_xpath": "//a/@href", "link_fingerprint_period": "week"},
+        ):
+            with self.subTest(spider=spider):
+                raw = minimal_raw(scrape={"type": "scrapy", "spider": spider})
+                with self.assertRaisesRegex(ConfigError, "link_fingerprint_period"):
+                    validate(raw, "test")
+
     def test_zenrows_middleware_rejects_unknown_mode(self):
         raw = minimal_raw(
             scrape={
@@ -177,10 +187,10 @@ class TestSchemaValidation(unittest.TestCase):
 
 
 class TestLoadLocations(unittest.TestCase):
-    def test_all_nine_locations_validate(self):
+    def test_all_ten_locations_validate(self):
         cfgs = load_all()
         self.assertEqual(set(cfgs), set(SUPPORTED_LOCATIONS))
-        self.assertEqual(len(cfgs), 9)
+        self.assertEqual(len(cfgs), 10)
 
     def test_unknown_location(self):
         with self.assertRaisesRegex(ConfigError, "unknown location"):
@@ -347,6 +357,20 @@ class TestEffectiveConfigEquivalence(unittest.TestCase):
         self.assertFalse(variant["extract"]["add_current_date"])
         self.assertEqual(variant["publish"]["week_key_from"], "week_key")
         self.assertEqual(cfg.schedule["cron"], "30 8 * * 1")
+
+    def test_subway(self):
+        cfg = load_location("subway")
+        variant = cfg.default_variant
+        spider = variant["scrape"]["spider"]
+        self.assertTrue(variant["scrape"]["middleware"]["cloudflare"]["enabled"])
+        self.assertEqual(spider["link_xpath"], "//main")
+        self.assertTrue(spider["inline"])
+        self.assertEqual(spider["link_fingerprint_period"], "week")
+        self.assertEqual(variant["prepare"], [{"reduce_to_text": {}}])
+        self.assertEqual(variant["extract"]["type"], "text")
+        self.assertTrue(variant["extract"]["add_current_date"])
+        self.assertEqual(variant["publish"]["week_key_from"], "first_date")
+        self.assertEqual(cfg.schedule["cron"], "0 16 * * 0")
 
     def test_moritzbastei(self):
         cfg = load_location("moritzbastei").default_variant
