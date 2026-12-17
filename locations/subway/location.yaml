@@ -1,0 +1,56 @@
+schema_version: 1
+name: Subway (Sub des Tages)
+enabled: true
+website:
+  url: https://www.subway.com/de-de/campaigns/suboftheday
+  details:
+    - "Sub des Tages: 15 cm 3,99 €, Footlong 7,98 €"
+    - "Menü mit 0,5 l Softdrink und Cookie: 5,99 € (Footlong 9,98 €) zzgl. Pfand"
+    - Nur in teilnehmenden Restaurants
+scrape:
+  type: scrapy
+  # subway.com is served behind a bot protection that rejects plain HTTP
+  # clients, so the page is fetched through a real browser.
+  middleware:
+    cloudflare:
+      enabled: true
+      wait_until: load
+  spider:
+    allowed_domains: [subway.com, www.subway.com]
+    link_xpath: '//main'
+    count: 1
+    inline: true
+    # The weekday plan is static. Appending the target ISO week to the tracked
+    # link makes every week a new state entry, so dated offers are generated
+    # for each week instead of only once.
+    link_fingerprint_period: week
+    clean_html: true
+    safe_attrs: [alt, href, title]
+    minify: true
+download:
+  formats: [html]
+prepare:
+  - reduce_to_text: {}
+extract:
+  type: text
+  input_file: chatgpt_user.txt
+  prompt_prefix: "The input is:\n"
+  prompt: >-
+    The input is Subway Germany's "Sub des Tages" page. It lists one fixed sub
+    per weekday (for example "Montag – Italian B.M.T.®") which repeats every
+    week, so it is not tied to printed dates. Map the subs for Monday to Friday
+    onto the dates of the current week given to you and return a JSON object
+    with exactly these five `YYYY-MM-dd` keys. Each key holds a list with one
+    meal object: `desc` is "Sub des Tages: " followed by the sub's name and a
+    short German summary of its main ingredients taken from the description
+    (for example "Sub des Tages: Italian B.M.T.® mit Salami, Schinken und
+    Peperonisalami"), and `price` is the numeric price of the 15-cm Sub des
+    Tages stated on the page. Ignore the Saturday and Sunday subs, do not add
+    week offers, and do not invent subs or prices.
+  model:
+    provider: openai
+publish:
+  week_key_from: first_date
+schedule:
+  # Sunday 16:00 UTC (17:00 CET / 18:00 CEST); weekend runs target next week.
+  cron: '0 16 * * 0'

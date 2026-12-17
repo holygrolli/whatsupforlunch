@@ -13,7 +13,9 @@ otherwise track the page URL as the state link — a constant, so a weekly
 re-published menu on the same page would be filtered out after the first run.
 Configure ``link_fingerprint_xpath`` to make the tracked link a per-content
 identity (e.g. the menu's week label), so each new menu period is discovered
-anew while unchanged periods stay filtered.
+anew while unchanged periods stay filtered. ``link_fingerprint_period: week``
+appends the target ISO week for content that never changes (Subway's fixed
+Sub-des-Tages plan) but must be turned into dated offers every week.
 
 Discovered links are filtered against the state backend; only unprocessed
 links are emitted as "new".
@@ -254,6 +256,13 @@ def fetch_modified_time(url: str) -> str | None:
     return None
 
 
+def _target_week() -> str:
+    """ISO week the run targets (weekend runs target the next week)."""
+    from .publish import week_key_for
+
+    return week_key_for({}, "current_week")
+
+
 def _build_spider_class(spider_cfg: dict, start_url: str):
     import scrapy
     from scrapy.exceptions import CloseSpider
@@ -262,6 +271,7 @@ def _build_spider_class(spider_cfg: dict, start_url: str):
     allowed_domains = spider_cfg.get("allowed_domains") or []
     item_key = spider_cfg.get("item_key", "link")
     fingerprint_xpath = spider_cfg.get("link_fingerprint_xpath")
+    fingerprint_period = spider_cfg.get("link_fingerprint_period")
     expected_count = spider_cfg.get("count")
     select_index = spider_cfg.get("select_index")
     follow = spider_cfg.get("follow", False)
@@ -363,15 +373,19 @@ def _build_spider_class(spider_cfg: dict, start_url: str):
             (for example a menu week label) becomes the state link, so a
             re-published menu on a constant page is discovered again. Empty or
             missing fingerprint results fall back to the page URL to keep the
-            download/publish stages keyed by a real value.
+            download/publish stages keyed by a real value. With
+            ``link_fingerprint_period: week`` the target ISO week is appended,
+            so static content (e.g. a fixed weekday plan) is processed weekly.
             """
-            if not fingerprint_xpath:
-                return response.url
-            raw = sel.xpath(fingerprint_xpath).get()
-            normalized = " ".join((raw or "").split())
-            if not normalized:
-                return response.url
-            return normalized
+            link = response.url
+            if fingerprint_xpath:
+                raw = sel.xpath(fingerprint_xpath).get()
+                normalized = " ".join((raw or "").split())
+                if normalized:
+                    link = normalized
+            if fingerprint_period == "week":
+                link = f"{link}#{_target_week()}"
+            return link
 
         def parse_followed(self, response, source_url=None):
             item = {item_key: source_url, "html": response.text}
