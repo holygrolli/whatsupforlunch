@@ -19,6 +19,7 @@ on:
           - maxenk
           - moritzbastei
           - ratskeller
+          - subway
   # Cron cannot be parameterized in a reusable workflow.  Each thin caller
   # workflow retains its schedule and passes its fixed location here.
   workflow_call:
@@ -104,7 +105,7 @@ jobs:
           mkdir -p tmp
           touch tmp/.pipeline-artifact-placeholder
           if [[ "$LOCATION" == "all" ]]; then
-            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller)
+            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller subway)
           else
             locations=("$LOCATION")
           fi
@@ -160,7 +161,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           if [[ "$LOCATION" == "all" ]]; then
-            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller)
+            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller subway)
           else
             locations=("$LOCATION")
           fi
@@ -223,7 +224,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           if [[ "$LOCATION" == "all" ]]; then
-            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller)
+            locations=(augustiner emilundmoritz galeria lapiazza lecasino leos maxenk moritzbastei ratskeller subway)
           else
             locations=("$LOCATION")
           fi

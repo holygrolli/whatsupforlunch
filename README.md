@@ -38,10 +38,10 @@ python -m pipeline ratskeller migrate-state
 python -m pipeline ratskeller migrate-state --apply
 ```
 
-The nine scheduled locations are orchestrated by the single
+The ten scheduled locations are orchestrated by the single
 `.github/workflows/location.yaml` workflow. A manual dispatch accepts `all` or one
 of `augustiner`, `emilundmoritz`, `galeria`, `lapiazza`, `lecasino`, `leos`,
-`maxenk`, `moritzbastei`, and `ratskeller`. The workflow keeps a temporary dual-read of legacy
+`maxenk`, `moritzbastei`, `ratskeller`, and `subway`. The workflow keeps a temporary dual-read of legacy
 marker files during
 the state cutover (`--legacy-state`) but writes processed state only to DynamoDB.
 After the migration has been applied and one successful cycle has been observed per
@@ -92,6 +92,18 @@ follows the PDF link, renders page 1 to PNG, and extracts the weekly dishes
 with the vision model. Its caller workflow runs Mondays at 08:30 UTC (09:30 CET
 / 10:30 CEST).
 
+### Subway (Sub des Tages)
+
+Subway Germany publishes a fixed "Sub des Tages" weekday plan on
+`https://www.subway.com/de-de/campaigns/suboftheday`. The `subway` location
+scrapes the page's `<main>` content inline through the Cloudflare Browser Run
+middleware (subway.com rejects plain HTTP clients) and maps the Monday to Friday
+subs onto the dates of the target week. Because the plan itself never changes,
+`scrape.spider.link_fingerprint_period: week` appends the target ISO week to the
+tracked state link so every week is processed anew. Its caller workflow runs
+Sundays at 16:00 UTC (17:00/18:00 Leipzig time) and therefore targets the
+following week.
+
 ### Inline scraping with content fingerprints
 
 A spider with `inline: true` selects content (HTML) instead of a link. Without a
@@ -102,6 +114,9 @@ relative to the selected element whose value identifies the content period
 (Emil und Moritz uses the week label `Woche 14.09.2026 - 18.09.2026`). Each new
 period becomes a new state link and is discovered; unchanged periods stay
 filtered. Empty or missing fingerprint results fall back to the page URL.
+Set `scrape.spider.link_fingerprint_period: week` to append the target ISO week
+(`#2026-W52`; weekend runs target the next week) for content that is static but
+must be turned into dated offers every week.
 
 ### Cloudflare Browser Run scraping
 
@@ -178,7 +193,7 @@ act --pull=false \
 
 Change `event_local.json`'s `inputs.location` to another supported location for a
 second run. Use one location at a time when testing with a real model; `all` can
-make nine live discovery/model runs. The run artifacts include the pipeline manifest
+make ten live discovery/model runs. The run artifacts include the pipeline manifest
 and are written below `artifacts/`. The `act` event intentionally bypasses AWS and
 PR creation; a GitHub scheduled/manual run without that marker uses DynamoDB and the
 normal app-token/create-pull-request publication path.
