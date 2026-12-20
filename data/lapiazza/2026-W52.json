@@ -1,0 +1,52 @@
+{
+  "2026-W52": [
+    {
+      "desc": "Zuppa di lenticchie — Italienische Linsensuppe",
+      "price": 7.5
+    },
+    {
+      "desc": "Penne strascicate — Penne in cremiger Bolognese-Sahnesauce",
+      "price": 7.5
+    },
+    {
+      "desc": "Maccheroni 'Nduja e Bufala — Maccheroni mit pikantem 'Nduja und Büffelmozzarella",
+      "price": 7.5
+    },
+    {
+      "desc": "Pizza Bufalina — Mit fruchtiger Tomatensauce und Büffelmozzarella",
+      "price": 7.5
+    },
+    {
+      "desc": "Spaghetti al pesto di olive nere — Spaghetti mit aromatischem Pesto aus schwarzen Oliven",
+      "price": 8.0
+    },
+    {
+      "desc": "Gnocchi alla sorrentina — Kartoffelgnocchi mit Tomatensauce, Mozzarella und Basilikum",
+      "price": 8.0
+    },
+    {
+      "desc": "Pizza Tonno e Olive — Mit Tomatensauce, Mozzarella, Thunfisch und Oliven",
+      "price": 8.0
+    },
+    {
+      "desc": "Gegrilltes Hähnchenbrustfilet — Auf cremigem Parmesanrisotto",
+      "price": 8.0
+    },
+    {
+      "desc": "Tagliatelle al ragù di Agnello — Bandnudeln mit herzhaftem Lammragout",
+      "price": 12.5
+    },
+    {
+      "desc": "Weiße Pizza al tartufo e funghi — Mit feiner Trüffelcreme, Champignons und Mozzarella",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Lachsfilet — Serviert mit Spaghetti aglio e olio",
+      "price": 12.5
+    },
+    {
+      "desc": "Gegrilltes Rumpsteak — Mit feiner Rotweinreduktion und unserer Tagesbeilage",
+      "price": 12.5
+    }
+  ]
+}
