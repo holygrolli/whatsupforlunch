@@ -1,0 +1,100 @@
+{
+  "2026-12-21": [
+    {
+      "desc": "Leber Schwein, Kartoffelstampf, Zwiebelgemüse",
+      "price": 6.99
+    },
+    {
+      "desc": "Spaghetti mit Kürbisrahm, geriebenen Hirtenkäse & Rucola",
+      "price": 6.99
+    }
+  ],
+  "2026-12-22": [
+    {
+      "desc": "Hähnchenroulade gefüllt mit Spinat und gerösteten Nüssen an Kräuterreis",
+      "price": 6.99
+    },
+    {
+      "desc": "Lachsgemüse-Pfanne an Kräuterreis",
+      "price": 6.99
+    }
+  ],
+  "2026-12-23": [
+    {
+      "desc": "Schweineschnitzel Hamburger Art dazu Bratkartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Feine Matjesfilets an Bratkartoffeln dazu hausgemachte Remouladensoße",
+      "price": 6.99
+    }
+  ],
+  "2026-12-24": [],
+  "2026-12-25": [],
+  "2026-12-28": [
+    {
+      "desc": "Thüringer Bratwurst, Kesselkraut, Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "gebratenes Seelachsfilet Kartoffelstampf und Gurkensalat",
+      "price": 6.99
+    }
+  ],
+  "2026-12-29": [
+    {
+      "desc": "Brauhausgulasch mit Spätzle",
+      "price": 6.99
+    },
+    {
+      "desc": "Waldpilzguslasch mit Spätzle",
+      "price": 6.99
+    }
+  ],
+  "2026-12-30": [
+    {
+      "desc": "Krustenbraten mit Rotkohl, Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Putensteak \"Calabrese\" dazu Tomatensoße und Gnocchi",
+      "price": 6.99
+    }
+  ],
+  "2026-12-31": [
+    {
+      "desc": "Toskanische Gemüselasgne",
+      "price": 6.99
+    }
+  ],
+  "2026-W52": [
+    {
+      "desc": "Avocado- Basilikum Pasta mit Kirschtomaten",
+      "price": 5.5
+    },
+    {
+      "desc": "Farfalle mit Championrahmsoße",
+      "price": 5.5
+    },
+    {
+      "desc": "Penne , Wurstgulasch",
+      "price": 5.5
+    }
+  ],
+  "2026-W53": [
+    {
+      "desc": "Pasta Carbonara",
+      "price": 5.5
+    },
+    {
+      "desc": "Farfalle mit Thunfisch mit roten Zwiebeln, Oliven und Tomaten",
+      "price": 5.5
+    }
+  ],
+  "2027-01-01": [
+    {
+      "desc": "Spaghetti all’arrabbiata",
+      "price": 5.5
+    }
+  ]
+}
