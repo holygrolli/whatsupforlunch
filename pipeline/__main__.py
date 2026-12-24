@@ -26,7 +26,7 @@ from .stages import scrape as scrape_stage
 from .stages.download import DownloadError, download_items
 from .stages.extract import ExtractError, extract
 from .stages.prepare import PrepareError, prepare_one
-from .stages.publish import PublishError, publish
+from .stages.publish import PublishError, publish, retarget_content_hash_link
 from .stages.scrape import ScrapeError, scrape
 from .state.dynamodb import StateBackendUnavailable
 
@@ -115,7 +115,9 @@ def _select_variant(cfg: LocationConfig, state) -> tuple[dict, dict]:
     last_error = None
     for variant in cfg.variants:
         try:
-            result = scrape(variant, cfg.website["url"], state=state)
+            result = scrape(
+                variant, cfg.website["url"], state=state, data_dir=cfg.data_dir
+            )
             return variant, result
         except ScrapeError as exc:
             print(f"variant '{variant['name']}' lost: {exc}", file=sys.stderr)
@@ -312,10 +314,19 @@ def cmd_publish(cfg, args, manifest) -> int:
                 entry["menu"], cfg.data_dir, link, mark_state,
                 ttl_weeks=publish_cfg.get("ttl_weeks", 8),
                 week_key_source=publish_cfg.get("week_key_from", "first_date"),
+                carry_forward=publish_cfg.get("carry_forward", False),
             )
-            if link not in failed_links:
-                marked.append(link)
-            print(target)
+            if target is None:
+                print(
+                    f"{cfg.location}: menu unchanged; skipping write",
+                    file=sys.stderr,
+                )
+                if link not in failed_links:
+                    marked.append(link)
+            else:
+                if link not in failed_links:
+                    marked.append(retarget_content_hash_link(link, target.stem))
+                print(target)
         except PublishError as exc:
             failures += 1
             print(f"publish failed for {link}: {exc}", file=sys.stderr)

@@ -13,7 +13,12 @@ otherwise track the page URL as the state link — a constant, so a weekly
 re-published menu on the same page would be filtered out after the first run.
 Configure ``link_fingerprint_xpath`` to make the tracked link a per-content
 identity (e.g. the menu's week label), so each new menu period is discovered
-anew while unchanged periods stay filtered.
+anew while unchanged periods stay filtered. ``link_fingerprint_period: week``
+appends the target ISO week for content that never changes (Subway's fixed
+Sub-des-Tages plan) but must be turned into dated offers every week.
+``link_fingerprint_content: true`` hashes the cleaned inline content (scoped to
+the latest published ISO week) so unchanged menus skip extraction while edits
+and reverts back to a prior menu are still detected.
 
 Discovered links are filtered against the state backend; only unprocessed
 links are emitted as "new".
@@ -21,6 +26,7 @@ links are emitted as "new".
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -254,6 +260,13 @@ def fetch_modified_time(url: str) -> str | None:
     return None
 
 
+def _target_week() -> str:
+    """ISO week the run targets (weekend runs target the next week)."""
+    from .publish import week_key_for
+
+    return week_key_for({}, "current_week")
+
+
 def _build_spider_class(spider_cfg: dict, start_url: str):
     import scrapy
     from scrapy.exceptions import CloseSpider
@@ -262,6 +275,9 @@ def _build_spider_class(spider_cfg: dict, start_url: str):
     allowed_domains = spider_cfg.get("allowed_domains") or []
     item_key = spider_cfg.get("item_key", "link")
     fingerprint_xpath = spider_cfg.get("link_fingerprint_xpath")
+    fingerprint_period = spider_cfg.get("link_fingerprint_period")
+    fingerprint_content = bool(spider_cfg.get("link_fingerprint_content", False))
+    latest_week = spider_cfg.get("_latest_week") or "none"
     expected_count = spider_cfg.get("count")
     select_index = spider_cfg.get("select_index")
     follow = spider_cfg.get("follow", False)
@@ -346,9 +362,12 @@ def _build_spider_class(spider_cfg: dict, start_url: str):
                         # configured fingerprint (or the page URL when none is
                         # configured) while carrying the selected HTML to the
                         # download stage.
+                        html = self._clean(value) if clean_html else value
                         item = {
-                            item_key: self._fingerprint_link(sel, response, fingerprint_xpath),
-                            "html": self._clean(value) if clean_html else value,
+                            item_key: self._fingerprint_link(
+                                sel, response, fingerprint_xpath, html=html
+                            ),
+                            "html": html,
                         }
                     else:
                         item = {item_key: resolved}
@@ -356,22 +375,36 @@ def _build_spider_class(spider_cfg: dict, start_url: str):
                     yield item
 
         @staticmethod
-        def _fingerprint_link(sel, response, fingerprint_xpath):
+        def _fingerprint_link(sel, response, fingerprint_xpath, html=None):
             """Tracked state link for an inline selection.
 
             With ``link_fingerprint_xpath`` the selection's content identity
             (for example a menu week label) becomes the state link, so a
             re-published menu on a constant page is discovered again. Empty or
             missing fingerprint results fall back to the page URL to keep the
-            download/publish stages keyed by a real value.
+            download/publish stages keyed by a real value. With
+            ``link_fingerprint_period: week`` the target ISO week is appended,
+            so static content (e.g. a fixed weekday plan) is processed weekly.
+            With ``link_fingerprint_content: true`` the cleaned content is
+            SHA-256 hashed and scoped to the latest published ISO week, so
+            unchanged menus skip extraction while edits and reverts are caught.
             """
-            if not fingerprint_xpath:
-                return response.url
-            raw = sel.xpath(fingerprint_xpath).get()
-            normalized = " ".join((raw or "").split())
-            if not normalized:
-                return response.url
-            return normalized
+            if fingerprint_content:
+                raw_text = ""
+                if fingerprint_xpath:
+                    raw_text = " ".join(sel.xpath(fingerprint_xpath).getall())
+                normalized = " ".join((raw_text or html or "").split())
+                digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16]
+                return f"{response.url}#sha256:{digest}@{latest_week}"
+            link = response.url
+            if fingerprint_xpath:
+                raw = sel.xpath(fingerprint_xpath).get()
+                normalized = " ".join((raw or "").split())
+                if normalized:
+                    link = normalized
+            if fingerprint_period == "week":
+                link = f"{link}#{_target_week()}"
+            return link
 
         def parse_followed(self, response, source_url=None):
             item = {item_key: source_url, "html": response.text}
@@ -398,7 +431,10 @@ def _build_spider_class(spider_cfg: dict, start_url: str):
 
 
 def run_scrapy_spider(
-    spider_cfg: dict, start_url: str, middleware_cfg: dict | None = None
+    spider_cfg: dict,
+    start_url: str,
+    middleware_cfg: dict | None = None,
+    latest_week: str | None = None,
 ) -> list[dict]:
     """Execute the generated spider in-process; return yielded items.
 
@@ -412,6 +448,8 @@ def run_scrapy_spider(
     if middleware_cfg is not None:
         spider_cfg["_cloudflare"] = middleware_cfg.get("cloudflare")
         spider_cfg["_zenrows"] = middleware_cfg.get("zenrows")
+    if latest_week is not None:
+        spider_cfg["_latest_week"] = latest_week
     spider_cls = _build_spider_class(spider_cfg, start_url)
     items: list[dict] = []
     diagnostics: list[dict] = []
@@ -445,7 +483,7 @@ def run_scrapy_spider(
     return items
 
 
-def scrape(variant: dict, website_url: str, state=None) -> dict:
+def scrape(variant: dict, website_url: str, state=None, data_dir=None) -> dict:
     """Run discovery for one variant.
 
     Returns ``{"links": [...], "items": [...]}`` with all discovered links.
@@ -455,9 +493,21 @@ def scrape(variant: dict, website_url: str, state=None) -> dict:
     stype = scrape_cfg.get("type")
 
     if stype == "scrapy":
-        items = run_scrapy_spider(
-            scrape_cfg["spider"], website_url, scrape_cfg.get("middleware")
-        )
+        spider_cfg = scrape_cfg["spider"]
+        if spider_cfg.get("link_fingerprint_content"):
+            from .publish import latest_week_key
+
+            latest_week = latest_week_key(data_dir) or "none"
+            items = run_scrapy_spider(
+                spider_cfg,
+                website_url,
+                scrape_cfg.get("middleware"),
+                latest_week=latest_week,
+            )
+        else:
+            items = run_scrapy_spider(
+                spider_cfg, website_url, scrape_cfg.get("middleware")
+            )
         item_key = scrape_cfg["spider"].get("item_key", "link")
         # Scrapy can yield the same href more than once.  Keep first-seen
         # records so one source is downloaded and extracted exactly once.

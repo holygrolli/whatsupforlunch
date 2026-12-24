@@ -17,7 +17,10 @@ from pipeline.stages.extract import (
 )
 from pipeline.stages.publish import (
     PublishError,
+    canonical_week_signature,
+    latest_week_key,
     publish,
+    retarget_content_hash_link,
     validate_menu_json,
     week_key_for,
 )
@@ -348,6 +351,144 @@ class TestPublish(unittest.TestCase):
         self.assertEqual(week_key_for(collapsed, "first_date"), "2026-W42")
         self.assertEqual(week_key_for(correct, "first_date"), "2026-W42")
 
+    def test_canonical_week_signature_normalizes_and_detects_changes(self):
+        w51 = {
+            "2026-12-14": [{"desc": "Sub des Tages:  Italian B.M.T.", "price": 4}],
+            "2026-12-15": [{"desc": "Sub des Tages: Tuna", "price": 3.99}],
+            "2026-12-19": [],
+        }
+        w52_same = {
+            "2026-12-21": [{"desc": "Sub des Tages: Italian B.M.T.", "price": 4.0}],
+            "2026-12-22": [{"desc": "Sub des Tages: Tuna", "price": 3.99}],
+        }
+        w52_changed_desc = {
+            "2026-12-21": [{"desc": "Sub des Tages: Salami", "price": 4.0}],
+            "2026-12-22": [{"desc": "Sub des Tages: Tuna", "price": 3.99}],
+        }
+        w52_changed_price = {
+            "2026-12-21": [{"desc": "Sub des Tages: Italian B.M.T.", "price": 4.49}],
+            "2026-12-22": [{"desc": "Sub des Tages: Tuna", "price": 3.99}],
+        }
+        w52_changed_day = {
+            "2026-12-21": [{"desc": "Sub des Tages: Tuna", "price": 3.99}],
+            "2026-12-22": [{"desc": "Sub des Tages: Italian B.M.T.", "price": 4.0}],
+        }
+        self.assertEqual(
+            canonical_week_signature(w51), canonical_week_signature(w52_same)
+        )
+        self.assertNotEqual(
+            canonical_week_signature(w51), canonical_week_signature(w52_changed_desc)
+        )
+        self.assertNotEqual(
+            canonical_week_signature(w51), canonical_week_signature(w52_changed_price)
+        )
+        self.assertNotEqual(
+            canonical_week_signature(w51), canonical_week_signature(w52_changed_day)
+        )
+        # Bool price must not coerce to 1.0
+        bool_price = {"2026-12-14": [{"desc": "A", "price": True}]}
+        num_price = {"2026-12-14": [{"desc": "A", "price": 1.0}]}
+        bool_sig = canonical_week_signature(bool_price)
+        num_sig = canonical_week_signature(num_price)
+        self.assertIs(bool_sig["days"]["1"][0]["price"], True)
+        self.assertIsInstance(num_sig["days"]["1"][0]["price"], float)
+        self.assertNotEqual(
+            json.dumps(bool_sig, sort_keys=True),
+            json.dumps(num_sig, sort_keys=True),
+        )
+        # Multi-week menus return None and are never skipped
+        multi_week = {
+            "2026-12-14": [{"desc": "A", "price": 3.99}],
+            "2026-12-21": [{"desc": "B", "price": 3.99}],
+        }
+        self.assertIsNone(canonical_week_signature(multi_week))
+
+    def test_retarget_content_hash_link(self):
+        url = "https://www.subway.com/de-de/campaigns/suboftheday"
+        self.assertEqual(
+            retarget_content_hash_link(f"{url}#sha256:0123456789abcdef@none", "2026-W51"),
+            f"{url}#sha256:0123456789abcdef@2026-W51",
+        )
+        self.assertEqual(
+            retarget_content_hash_link(f"{url}#sha256:0123456789abcdef@2026-W51", "2026-W53"),
+            f"{url}#sha256:0123456789abcdef@2026-W53",
+        )
+        self.assertEqual(
+            retarget_content_hash_link(f"{url}#2026-W51", "2026-W53"),
+            f"{url}#2026-W51",
+        )
+        self.assertIsNone(retarget_content_hash_link(None, "2026-W51"))
+
+    def test_publish_carry_forward_lifecycle(self):
+        url = "https://www.subway.com/de-de/campaigns/suboftheday"
+        hash_a = "0123456789abcdef"
+        hash_b = "fedcba9876543210"
+        menu_a_w51 = {"2026-12-14": [{"desc": "Sub A", "price": 3.99}]}
+        menu_a_w52 = {"2026-12-21": [{"desc": "Sub A", "price": 3.99}]}
+        menu_b_w53 = {"2026-12-28": [{"desc": "Sub B", "price": 4.29}]}
+        menu_a_2027_w02 = {"2027-01-11": [{"desc": "Sub A", "price": 3.99}]}
+        menu_c_same_w51 = {"2026-12-14": [{"desc": "Sub C", "price": 4.99}]}
+
+        state = FakeState()
+        with TemporaryDirectory() as tmp:
+            # First week writes file and retargets @none -> @2026-W51
+            target = publish(
+                menu_a_w51, tmp, f"{url}#sha256:{hash_a}@none", state,
+                carry_forward=True,
+            )
+            self.assertEqual(target.name, "2026-W51.json")
+            self.assertEqual(latest_week_key(tmp), "2026-W51")
+            self.assertEqual(
+                state.added[-1], (f"{url}#sha256:{hash_a}@2026-W51", 8)
+            )
+
+            # Unchanged next week skips write, keeps @2026-W51 marked
+            skipped = publish(
+                menu_a_w52, tmp, f"{url}#sha256:{hash_a}@2026-W51", state,
+                carry_forward=True,
+            )
+            self.assertIsNone(skipped)
+            self.assertFalse((Path(tmp) / "2026-W52.json").exists())
+            self.assertEqual(
+                state.added[-1], (f"{url}#sha256:{hash_a}@2026-W51", 8)
+            )
+
+            # Changed menu writes 2026-W53.json and retargets to @2026-W53
+            changed = publish(
+                menu_b_w53, tmp, f"{url}#sha256:{hash_b}@2026-W51", state,
+                carry_forward=True,
+            )
+            self.assertEqual(changed.name, "2026-W53.json")
+            self.assertEqual(
+                state.added[-1], (f"{url}#sha256:{hash_b}@2026-W53", 8)
+            )
+
+            # Revert A -> B -> A compares against latest (W53), so writes 2027-W02.json
+            reverted = publish(
+                menu_a_2027_w02, tmp, f"{url}#sha256:{hash_a}@2026-W53", state,
+                carry_forward=True,
+            )
+            self.assertEqual(reverted.name, "2027-W02.json")
+            self.assertEqual(
+                state.added[-1], (f"{url}#sha256:{hash_a}@2027-W02", 8)
+            )
+
+            # Same-week re-run with changed meals overwrites 2026-W51.json
+            tmp_single = Path(tmp) / "single"
+            publish(menu_a_w51, tmp_single, f"{url}#sha256:{hash_a}@none", state, carry_forward=True)
+            overwritten = publish(
+                menu_c_same_w51, tmp_single, f"{url}#sha256:{hash_b}@2026-W51", state,
+                carry_forward=True,
+            )
+            self.assertEqual(overwritten.name, "2026-W51.json")
+            self.assertEqual(json.loads(overwritten.read_text()), menu_c_same_w51)
+
+            # Malformed menu still raises and never marks state
+            before_count = len(state.added)
+            with self.assertRaises(PublishError):
+                publish({"bad": []}, tmp, f"{url}#sha256:{hash_a}@2027-W02", state, carry_forward=True)
+            self.assertEqual(len(state.added), before_count)
+
 
 class TestScrapeStage(unittest.TestCase):
     def test_static(self):
@@ -550,6 +691,95 @@ class TestScrapeStage(unittest.TestCase):
         yielded = list(spider.parse(response))
         self.assertEqual(yielded[0]["div"], "Woche 1.1. - 5.1.")
         self.assertIn("Soup", yielded[0]["html"])
+
+    def test_generated_spider_inline_fingerprint_week_period(self):
+        """A static page with ``link_fingerprint_period: week`` is tracked per
+        target week so it is processed again every week."""
+        try:
+            from scrapy.http import HtmlResponse
+        except ModuleNotFoundError:
+            self.skipTest("Scrapy is provided by the production image")
+
+        url = "https://www.subway.com/de-de/campaigns/suboftheday"
+        spider_class = _build_spider_class(
+            {"link_xpath": "//main", "inline": True, "link_fingerprint_period": "week"},
+            url,
+        )
+        spider = spider_class(items=[])
+        response = HtmlResponse(
+            url=url,
+            body="<main><h2>Montag – Italian B.M.T.®</h2></main>".encode("utf-8"),
+            encoding="utf-8",
+        )
+        with mock.patch("pipeline.stages.scrape._target_week", return_value="2026-W52"):
+            yielded = list(spider.parse(response))
+        self.assertEqual(yielded[0]["link"], f"{url}#2026-W52")
+        self.assertIn("Italian", yielded[0]["html"])
+        self.assertEqual(filename_for_link(yielded[0]["link"], ".html"), "suboftheday.html")
+
+    def test_generated_spider_inline_fingerprint_content_hash(self):
+        """A page with ``link_fingerprint_content: true`` tracks a SHA-256 hash
+        scoped to the latest published week so unchanged menus skip extraction
+        while edits and reverts (A -> B -> A) are detected."""
+        try:
+            from scrapy.http import HtmlResponse
+        except ModuleNotFoundError:
+            self.skipTest("Scrapy is provided by the production image")
+
+        url = "https://www.subway.com/de-de/campaigns/suboftheday"
+        base_cfg = {
+            "link_xpath": "//main",
+            "inline": True,
+            "link_fingerprint_content": True,
+            "_latest_week": "2026-W51",
+        }
+        body_a = "<main><h2>Montag – Italian B.M.T.®</h2></main>".encode("utf-8")
+        body_b = "<main><h2>Montag – Tuna</h2></main>".encode("utf-8")
+
+        def run(cfg, body):
+            spider_class = _build_spider_class(cfg, url)
+            spider = spider_class(items=[])
+            response = HtmlResponse(url=url, body=body, encoding="utf-8")
+            return list(spider.parse(response))[0]["link"]
+
+        link_a1 = run(base_cfg, body_a)
+        link_a2 = run(base_cfg, body_a)
+        link_b = run(base_cfg, body_b)
+        link_a_after_b = run({**base_cfg, "_latest_week": "2026-W53"}, body_a)
+
+        self.assertRegex(link_a1, rf"^{url}#sha256:[0-9a-f]{{16}}@2026-W51$")
+        self.assertEqual(link_a1, link_a2)
+        self.assertNotEqual(link_a1, link_b)
+        self.assertNotEqual(link_a1, link_a_after_b)
+        self.assertTrue(link_a_after_b.endswith("@2026-W53"))
+        self.assertEqual(filename_for_link(link_a1, ".html"), "suboftheday.html")
+
+    def test_scrape_content_hash_passes_latest_week_from_data_dir(self):
+        variant = {
+            "scrape": {
+                "type": "scrapy",
+                "spider": {
+                    "link_xpath": "//main",
+                    "inline": True,
+                    "link_fingerprint_content": True,
+                },
+            }
+        }
+        with TemporaryDirectory() as tmp:
+            with mock.patch("pipeline.stages.scrape.run_scrapy_spider") as run_spider:
+                run_spider.return_value = [
+                    {"link": "https://example.com/#sha256:0123456789abcdef@none", "html": "<main/>"}
+                ]
+                scrape(variant, "https://example.com/", state=FakeState(), data_dir=tmp)
+                self.assertEqual(run_spider.call_args.kwargs["latest_week"], "none")
+
+            (Path(tmp) / "2026-W51.json").write_text('{"2026-12-14": []}')
+            with mock.patch("pipeline.stages.scrape.run_scrapy_spider") as run_spider:
+                run_spider.return_value = [
+                    {"link": "https://example.com/#sha256:0123456789abcdef@2026-W51", "html": "<main/>"}
+                ]
+                scrape(variant, "https://example.com/", state=FakeState(), data_dir=tmp)
+                self.assertEqual(run_spider.call_args.kwargs["latest_week"], "2026-W51")
 
     def test_generated_spider_inline_fingerprint_falls_back_to_page_url(self):
         """A missing/empty fingerprint result must not produce an empty link;

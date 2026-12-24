@@ -21,6 +21,7 @@ LOCATION_CRONS = {
     "maxenk": ("maxenk.yaml", "30 8 * * 1"),
     "moritzbastei": ("moritzbastai.yaml", "0 9 * * 2"),
     "ratskeller": ("ratskeller.yaml", "0 14 * * 0"),
+    "subway": ("subway.yaml", "0 16 * * 0"),
 }
 OLD_WORKFLOW_MARKERS = (
     "scraped_done",
@@ -227,6 +228,30 @@ class WorkflowTests(unittest.TestCase):
         content = (WORKFLOWS / "site.yaml").read_text(encoding="utf-8")
         self.assertIn("shopt -s nullglob", content)
         self.assertIn("jq '.offers = {}'", content)
+
+    def test_site_workflow_jq_preserves_carry_forward(self):
+        import subprocess
+
+        site_yaml = (WORKFLOWS / "site.yaml").read_text(encoding="utf-8")
+        self.assertIn("jq '.offers = inputs'", site_yaml)
+        details = ROOT / "data/subway/details.json"
+        week_file = ROOT / "data/subway/2026-W51.json"
+        merged_offers = subprocess.run(
+            ["jq", "-s", "reduce .[] as $item ({}; . * $item)", str(week_file)],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        result = subprocess.run(
+            ["jq", ".offers = inputs", str(details), "-"],
+            input=merged_offers,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        parsed = json.loads(result)
+        self.assertTrue(parsed.get("carryForward"))
+        self.assertIn("2026-12-14", parsed["offers"])
 
 
 if __name__ == "__main__":
