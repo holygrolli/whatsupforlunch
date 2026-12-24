@@ -49,6 +49,7 @@ const locations = locationDirs.map((loc) => {
     link: details.link,
     offers,
     details: details.details,
+    ...(details.carryForward ? { carryForward: true } : {}),
   };
 });
 

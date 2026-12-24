@@ -20,10 +20,10 @@ scrape:
     link_xpath: '//main'
     count: 1
     inline: true
-    # The weekday plan is static. Appending the target ISO week to the tracked
-    # link makes every week a new state entry, so dated offers are generated
-    # for each week instead of only once.
-    link_fingerprint_period: week
+    # The weekday plan rarely changes. Hashing the cleaned content together with
+    # the latest published week skips unchanged weeks while detecting edits and
+    # reverts back to a prior menu.
+    link_fingerprint_content: true
     clean_html: true
     safe_attrs: [alt, href, title]
     minify: true
@@ -51,6 +51,7 @@ extract:
     provider: openai
 publish:
   week_key_from: first_date
+  carry_forward: true
 schedule:
   # Sunday 16:00 UTC (17:00 CET / 18:00 CEST); weekend runs target next week.
   cron: '0 16 * * 0'

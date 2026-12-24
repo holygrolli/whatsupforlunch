@@ -2,6 +2,7 @@
     "name": "Subway (Sub des Tages)",
     "link": "https://www.subway.com/de-de/campaigns/suboftheday",
     "offers": {},
+    "carryForward": true,
     "details": [
         "Sub des Tages: 15 cm 3,99 €, Footlong 7,98 €",
         "Menü mit 0,5 l Softdrink und Cookie: 5,99 € (Footlong 9,98 €) zzgl. Pfand",

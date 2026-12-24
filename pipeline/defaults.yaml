@@ -26,6 +26,7 @@ extract:
 publish:
   week_key_from: first_date
   ttl_weeks: 8
+  carry_forward: false
 
 prompts:
   # Exact text from locations/.shared/prompt_config.py (whitespace preserved).

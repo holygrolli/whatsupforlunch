@@ -123,6 +123,53 @@ class TestSchemaValidation(unittest.TestCase):
                 with self.assertRaisesRegex(ConfigError, "link_fingerprint_period"):
                     validate(raw, "test")
 
+    def test_link_fingerprint_content_validation(self):
+        valid = minimal_raw(
+            scrape={
+                "type": "scrapy",
+                "spider": {
+                    "link_xpath": "//main",
+                    "inline": True,
+                    "link_fingerprint_content": True,
+                },
+            }
+        )
+        validate(valid, "test")
+
+        for spider, pattern in (
+            (
+                {"link_xpath": "//a/@href", "link_fingerprint_content": True},
+                "inline",
+            ),
+            (
+                {
+                    "link_xpath": "//main",
+                    "inline": True,
+                    "link_fingerprint_content": True,
+                    "link_fingerprint_period": "week",
+                },
+                "link_fingerprint_period",
+            ),
+            (
+                {
+                    "link_xpath": "//main",
+                    "inline": True,
+                    "link_fingerprint_content": "yes",
+                },
+                "link_fingerprint_content",
+            ),
+        ):
+            with self.subTest(spider=spider):
+                raw = minimal_raw(scrape={"type": "scrapy", "spider": spider})
+                with self.assertRaisesRegex(ConfigError, pattern):
+                    validate(raw, "test")
+
+    def test_publish_carry_forward_must_be_bool(self):
+        validate(minimal_raw(publish={"carry_forward": True}), "test")
+        validate(minimal_raw(publish={"carry_forward": False}), "test")
+        with self.assertRaisesRegex(ConfigError, "carry_forward"):
+            validate(minimal_raw(publish={"carry_forward": "yes"}), "test")
+
     def test_zenrows_middleware_rejects_unknown_mode(self):
         raw = minimal_raw(
             scrape={
@@ -365,12 +412,28 @@ class TestEffectiveConfigEquivalence(unittest.TestCase):
         self.assertTrue(variant["scrape"]["middleware"]["cloudflare"]["enabled"])
         self.assertEqual(spider["link_xpath"], "//main")
         self.assertTrue(spider["inline"])
-        self.assertEqual(spider["link_fingerprint_period"], "week")
+        self.assertTrue(spider["link_fingerprint_content"])
+        self.assertNotIn("link_fingerprint_period", spider)
         self.assertEqual(variant["prepare"], [{"reduce_to_text": {}}])
         self.assertEqual(variant["extract"]["type"], "text")
         self.assertTrue(variant["extract"]["add_current_date"])
         self.assertEqual(variant["publish"]["week_key_from"], "first_date")
+        self.assertTrue(variant["publish"]["carry_forward"])
+        self.assertTrue(cfg.carry_forward())
         self.assertEqual(cfg.schedule["cron"], "0 16 * * 0")
+
+    def test_carry_forward_matches_details_json(self):
+        import json
+
+        for loc in SUPPORTED_LOCATIONS:
+            with self.subTest(location=loc):
+                cfg = load_location(loc)
+                details_path = cfg.data_dir / "details.json"
+                details = json.loads(details_path.read_text(encoding="utf-8"))
+                self.assertEqual(
+                    bool(details.get("carryForward", False)),
+                    cfg.carry_forward(),
+                )
 
     def test_moritzbastei(self):
         cfg = load_location("moritzbastei").default_variant

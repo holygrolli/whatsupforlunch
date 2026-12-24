@@ -67,7 +67,7 @@ _SCHEMA = {
         "add_current_date", "add_current_weekdays", "max_tokens", "model",
     },
     "extract.model": {"provider", "vision_model", "text_model"},
-    "publish": {"week_key_from", "ttl_weeks"},
+    "publish": {"week_key_from", "ttl_weeks", "carry_forward"},
     "schedule": {"cron"},
     "formats[]": {"name", "scrape", "download", "prepare", "extract", "publish"},
 }
@@ -222,6 +222,18 @@ def _validate_variant(variant: dict, context: str, full: bool) -> None:
                         f"scrape.spider.link_fingerprint_period in '{context}' is "
                         "only meaningful with inline: true"
                     )
+            _check_type(spider, "link_fingerprint_content", bool, f"{context}.scrape.spider")
+            if spider.get("link_fingerprint_content"):
+                if not spider.get("inline"):
+                    raise ConfigError(
+                        f"scrape.spider.link_fingerprint_content in '{context}' is "
+                        "only meaningful with inline: true"
+                    )
+                if period is not None:
+                    raise ConfigError(
+                        f"scrape.spider.link_fingerprint_content in '{context}' "
+                        "cannot be combined with link_fingerprint_period"
+                    )
             _check_type(spider, "count", int, f"{context}.scrape.spider")
         if stype in ("static", "meta_refresh"):
             _check_type(scrape, "url", str, f"{context}.scrape")
@@ -288,6 +300,7 @@ def _validate_variant(variant: dict, context: str, full: bool) -> None:
             raise ConfigError(
                 f"publish.ttl_weeks in '{context}' must be a positive int, got {ttl!r}"
             )
+        _check_type(publish, "carry_forward", bool, f"{context}.publish")
 
 
 def validate(raw: dict, location: str) -> None:
@@ -397,6 +410,11 @@ class LocationConfig:
         """Default TTL in weeks (decision 4: omitted override always means 8)."""
         publish = self.default_variant.get("publish") or {}
         return publish.get("ttl_weeks", 8)
+
+    def carry_forward(self) -> bool:
+        """Whether unchanged weekly menus are carried forward without rewriting."""
+        publish = self.default_variant.get("publish") or {}
+        return bool(publish.get("carry_forward", False))
 
     def prompts(self) -> dict:
         return self.defaults.get("prompts", {})

@@ -98,11 +98,17 @@ Subway Germany publishes a fixed "Sub des Tages" weekday plan on
 `https://www.subway.com/de-de/campaigns/suboftheday`. The `subway` location
 scrapes the page's `<main>` content inline through the Cloudflare Browser Run
 middleware (subway.com rejects plain HTTP clients) and maps the Monday to Friday
-subs onto the dates of the target week. Because the plan itself never changes,
-`scrape.spider.link_fingerprint_period: week` appends the target ISO week to the
-tracked state link so every week is processed anew. Its caller workflow runs
-Sundays at 16:00 UTC (17:00/18:00 Leipzig time) and therefore targets the
-following week.
+subs onto the dates of the target week. Because the plan rarely changes,
+`scrape.spider.link_fingerprint_content: true` hashes the cleaned content
+together with the latest published ISO week so unchanged weeks skip extraction
+while edits and reverts back to an earlier menu are still detected.
+`publish.carry_forward: true` compares extracted weekday meals against the
+latest stored week file and skips writing duplicate `YYYY-Www.json` files when
+they match (while keeping the default 8-week DynamoDB TTL).
+`data/subway/details.json` sets `"carryForward": true`, which is preserved in
+`data.json` so the frontend projects the most recent stored week forward until
+a newer week is published. Its caller workflow runs Sundays at 16:00 UTC
+(17:00/18:00 Leipzig time) and therefore targets the following week.
 
 ### Inline scraping with content fingerprints
 
@@ -117,6 +123,13 @@ filtered. Empty or missing fingerprint results fall back to the page URL.
 Set `scrape.spider.link_fingerprint_period: week` to append the target ISO week
 (`#2026-W52`; weekend runs target the next week) for content that is static but
 must be turned into dated offers every week.
+Alternatively, set `scrape.spider.link_fingerprint_content: true` to hash the
+cleaned content (or `link_fingerprint_xpath` text when also set) with SHA-256
+and scope the link to the latest published ISO week
+(`#sha256:<16hex>@2026-W51`), skipping extraction until the content changes or
+the state entry expires. Pair it with `publish.carry_forward: true` and
+`"carryForward": true` in `data/<location>/details.json` so unchanged menus are
+not duplicated in `data.json`.
 
 ### Cloudflare Browser Run scraping
 
