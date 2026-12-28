@@ -1,0 +1,48 @@
+{
+  "2026-W53": [
+    {
+      "desc": "Vorspeise: Kohlrabicarpaccio mit Ziegenfrischkäse, Orange, Knackerbsen und Wildkräutern (vegi)",
+      "price": 8.0
+    },
+    {
+      "desc": "Vorspeise: Minestrone MAX ENK, tomatisierte Geflügelbouillon mit Kartoffeln, Nudeln, Wurzelgemüse und Kräutern",
+      "price": 7.0
+    },
+    {
+      "desc": "Hauptgericht: Kap-Seehechtfilet, geröstet an Passe Pierre, eingeweckter Aprikose und Kartoffelgnocchi",
+      "price": 18.0
+    },
+    {
+      "desc": "Hauptgericht: Saltimbocca vom Kalb mit Jausenspeck, Marktgemüse, Petersilienkartoffeln und Portweinjus",
+      "price": 18.0
+    },
+    {
+      "desc": "Hauptgericht: Currywurst vom Metzger Max, vom Kalb und Strohschwein oder vegan, in Ingo-Holland-Currysоße dazu Pommes frites und kleiner Spitzkohlsalat",
+      "price": 15.0
+    },
+    {
+      "desc": "Hauptgericht: Rote-Beete-Risotto dazu Flower Sprouts, Bennewitzer Griollo und Walnuss (vegi)",
+      "price": 16.0
+    },
+    {
+      "desc": "Nachspeise: Aprikosen-Honigparfait dazu eingeweckte Aprikosen und Schoko-Crumble (vegi)",
+      "price": 7.0
+    },
+    {
+      "desc": "Nachspeise: Zweierlei Sorbets mit eingeweckter Aprikose (vegi)",
+      "price": 6.5
+    },
+    {
+      "desc": "Nachspeise: Kleine Käsevariation mit Feigensenf und Brot von der Bäckerei Elrich (vegi)",
+      "price": 7.0
+    },
+    {
+      "desc": "3-Gang-Menü: Vorspeise / Fisch oder Fleisch / Dessert",
+      "price": 30.0
+    },
+    {
+      "desc": "3-Gang-Menü: Vorspeise / vegetarisch oder Currywurst / Dessert",
+      "price": 27.0
+    }
+  ]
+}
