@@ -1,0 +1,117 @@
+{
+  "2026-12-28": [
+    {
+      "desc": "Thüringer Bratwurst, Kesselkraut, Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "gebratenes Seelachsfilet Kartoffelstampf und Gurkensalat",
+      "price": 6.99
+    }
+  ],
+  "2026-12-29": [
+    {
+      "desc": "Brauhausgulasch mit Spätzle",
+      "price": 6.99
+    },
+    {
+      "desc": "Waldpilzguslasch mit Spätzle",
+      "price": 6.99
+    }
+  ],
+  "2026-12-30": [
+    {
+      "desc": "Krustenbraten mit Rotkohl, Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Backfisch dazu Remoulade und Bratkartoffeln",
+      "price": 6.99
+    }
+  ],
+  "2026-12-31": [
+    {
+      "desc": "Putensteak \"Calabrese\" dazu Tomatensoße und Gnocchi",
+      "price": 6.99
+    }
+  ],
+  "2026-W53": [
+    {
+      "desc": "Spaghetti all’arrabbiata",
+      "price": 5.5
+    },
+    {
+      "desc": "Pasta Carbonara",
+      "price": 5.5
+    },
+    {
+      "desc": "Farfalle mit Thunfisch mit roten Zwiebeln,Oliven und Tomaten",
+      "price": 5.5
+    }
+  ],
+  "2027-01-01": [],
+  "2027-01-04": [
+    {
+      "desc": "Königsberger Klopse an Kapernsoße mit Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Kartoffegratin mit Blumenkohl",
+      "price": 6.99
+    }
+  ],
+  "2027-01-05": [
+    {
+      "desc": "Grützwurst mit Kesselkraut und Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "gebratenes Pangasiusfilet auf Grillgemüse und Limonenreis",
+      "price": 6.99
+    }
+  ],
+  "2027-01-06": [
+    {
+      "desc": "Schweineschnitzel Hamburger Art dazu Bratkartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Rührei,Rahmspinat und Kartoffeln",
+      "price": 6.99
+    }
+  ],
+  "2027-01-07": [
+    {
+      "desc": "Hausgemachte Frikadelle Bayrischkraut,Bratensoße und Kartoffeln",
+      "price": 6.99
+    },
+    {
+      "desc": "Milchreis mit heißen Kirschen",
+      "price": 6.99
+    }
+  ],
+  "2027-01-08": [
+    {
+      "desc": "Gebratene Hähnchenbrust an toskanischem Tomatengemüse dazu Kräuterreis",
+      "price": 6.99
+    },
+    {
+      "desc": "Toskanische Reispfanne mit Tomatisiertem Grillgemüse und Shrimps",
+      "price": 6.99
+    }
+  ],
+  "2027-W01": [
+    {
+      "desc": "Pasta mit Wurstgulasch",
+      "price": 5.5
+    },
+    {
+      "desc": "Spaghetti mit getrockneten Tomaten, Hirtenkäse & Rucola",
+      "price": 5.5
+    },
+    {
+      "desc": "Farfalle in Tomaten-Mozzarella-Soße",
+      "price": 5.5
+    }
+  ]
+}
